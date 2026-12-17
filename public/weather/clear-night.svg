@@ -1,0 +1,21 @@
+<svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="clear-night">
+<mask id="moon-cut">
+<rect width="128" height="128" fill="white"/>
+<circle cx="78" cy="50" r="24" fill="black"/>
+</mask>
+<circle cx="62" cy="66" r="28" fill="url(#paint0_linear_night)" mask="url(#moon-cut)"/>
+<g id="Stars" fill="#F8CF6B">
+<circle cx="92" cy="86" r="3.5"/>
+<circle cx="34" cy="38" r="2.5"/>
+<circle cx="30" cy="88" r="2"/>
+<circle cx="100" cy="30" r="2.5"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_night" x1="62" y1="38" x2="62" y2="94" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FBBF24"/>
+<stop offset="1" stop-color="#F0A81C"/>
+</linearGradient>
+</defs>
+</svg>

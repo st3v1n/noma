@@ -1,0 +1,127 @@
+[14/12, 14:04] +234 703 212 5401: UPDATE public.device_configurations
+SET
+    temperature_control_enabled = true,
+    humidity_control_enabled = true,
+    desired_temperature = 25,
+    desired_humidity = 70,
+    config_poll_interval_seconds = 5,
+    state_update_interval_seconds = 5,
+    sampling_interval_seconds = 60,
+    upload_interval_seconds = 60,
+    heartbeat_interval_seconds = 30
+WHERE device_id = 'GH000001';
+[14/12, 14:09] +234 703 212 5401: BEGIN;
+
+-- 1. Create greenhouse if missing
+
+INSERT INTO public.greenhouses (
+    name,
+    description
+)
+SELECT
+    'Greenhouse 001',
+    'Prototype greenhouse'
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM public.greenhouses
+    WHERE name = 'Greenhouse 001'
+);
+
+-- 2. Register ESP32
+
+INSERT INTO public.devices (
+    device_id,
+    greenhouse_id,
+    device_name,
+    device_location,
+    is_active
+)
+SELECT
+    'GH000001',
+    id,
+    'Environmental Sensor Node 001',
+    'Inside greenhouse',
+    true
+FROM public.greenhouses
+WHERE name = 'Greenhouse 001'
+ORDER BY created_at
+LIMIT 1
+ON CONFLICT (device_id) DO NOTHING;
+
+-- 3. Enable device
+
+UPDATE public.devices
+SET is_active = true
+WHERE device_id = 'GH000001';
+
+-- 4. Create default device configuration
+
+INSERT INTO public.device_configurations (
+    device_id,
+    sampling_interval_seconds,
+    soil_sampling_interval_seconds,
+    upload_interval_seconds,
+    heartbeat_interval_seconds,
+    config_poll_interval_seconds,
+    state_update_interval_seconds,
+    control_interval_seconds,
+    data_collection_enabled,
+    offline_buffer_enabled,
+    temperature_control_enabled,
+    humidity_control_enabled,
+    desired_temperature,
+    desired_humidity,
+    temperature_hysteresis,
+    humidity_hysteresis
+)
+VALUES (
+    'GH000001',
+    60,
+    60,
+    60,
+    30,
+    5,
+    5,
+    2,
+    true,
+    true,
+    true,
+    true,
+    25,
+    70,
+    1,
+    3
+)
+ON CONFLICT (device_id) DO NOTHING;
+
+COMMIT;
+[14/12, 14:09] +234 703 212 5401: BEGIN;
+
+SET LOCAL ROLE anon;
+
+SELECT jsonb_pretty(
+    jsonb_build_object(
+        'device_visible', EXISTS (
+            SELECT 1
+            FROM public.devices
+            WHERE device_id = 'GH000001'
+        ),
+        'device_active', (
+            SELECT is_active
+            FROM public.devices
+            WHERE device_id = 'GH000001'
+        ),
+        'configuration_visible', EXISTS (
+            SELECT 1
+            FROM public.device_configurations
+            WHERE device_id = 'GH000001'
+        ),
+        'configuration', (
+            SELECT to_jsonb(c)
+            FROM public.device_configurations c
+            WHERE device_id = 'GH000001'
+        )
+    )
+) AS verification;
+
+ROLLBACK;

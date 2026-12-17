@@ -1,0 +1,4627 @@
+@import "tailwindcss";
+
+@property --noma-edge-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --sun: #f4c542;
+  --sun-soft: #fff2c2;
+  --rain: #3377c2;
+  --rain-soft: #dceeff;
+  --cloud: #5c717e;
+  --cloud-soft: #e3ecf2;
+
+  /* M3E typography mapping */
+  --md-ref-typeface-plain: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --md-ref-typeface-brand: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+
+  /* Bklit chart tokens harmonized with M3E #4CAF50 + #8BC34A botanical green */
+  --chart-1: #238636;
+  --chart-2: #8bc34a;
+  --chart-3: #b7e66a;
+  --chart-4: #3f7e6c;
+  --chart-5: #d9a036;
+  --chart-positive: #238636;
+  --chart-negative: #b34234;
+  --chart-background: #ffffff;
+  --chart-foreground: #12331f;
+  --chart-foreground-muted: #4b6553;
+  --chart-line-primary: var(--chart-1);
+  --chart-line-secondary: var(--chart-2);
+  --chart-crosshair: #7da38a;
+  --chart-grid: #e3efe5;
+  --chart-brush-border: var(--chart-grid);
+  --chart-tooltip-background: #ffffff;
+  --chart-tooltip-foreground: #12331f;
+  --chart-tooltip-muted: #4b6553;
+  --chart-marker-background: #f0f9ef;
+  --chart-marker-border: #b6d8bc;
+  --chart-marker-foreground: #196b2b;
+  --chart-label: #4b6553;
+  --chart-scale-mix: #ffffff;
+  --chart-scale-01: #e4f4e5;
+  --chart-scale-02: color-mix(in oklab, var(--chart-1) 35%, var(--chart-scale-mix));
+  --chart-scale-03: color-mix(in oklab, var(--chart-1) 55%, var(--chart-scale-mix));
+  --chart-scale-04: color-mix(in oklab, var(--chart-1) 78%, var(--chart-scale-mix));
+  --chart-scale-05: var(--chart-1);
+  --chart-scale-pattern-color: #ffffff;
+  --chart-indicator-color: #238636;
+  --chart-indicator-secondary-color: #e0f0e2;
+  --chart-marker-badge-background: #12331f;
+  --chart-marker-badge-foreground: #ffffff;
+  --chart-segment-background: color-mix(in oklab, var(--chart-1) 8%, transparent);
+  --chart-segment-line: color-mix(in oklab, var(--chart-1) 22%, transparent);
+}
+
+@theme inline {
+  --color-background: var(--md-sys-color-surface, #eef8ec);
+  --color-foreground: var(--md-sys-color-on-surface, #12331f);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-chart-line-primary: var(--chart-line-primary);
+  --color-chart-line-secondary: var(--chart-line-secondary);
+  --color-chart-brush-border: var(--chart-brush-border);
+  --color-chart-tooltip-background: var(--chart-tooltip-background);
+  --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --color-chart-tooltip-muted: var(--chart-tooltip-muted);
+  --color-chart-scale-02: var(--chart-scale-02);
+  --color-chart-scale-03: var(--chart-scale-03);
+  --color-chart-scale-04: var(--chart-scale-04);
+  --color-chart-scale-05: var(--chart-scale-05);
+  --color-chart-segment-line: var(--chart-segment-line);
+  --color-chart-segment-background: var(--chart-segment-background);
+  --color-chart-marker-badge-foreground: var(--chart-marker-badge-foreground);
+  --color-chart-marker-badge-background: var(--chart-marker-badge-background);
+  --color-chart-indicator-secondary-color: var(--chart-indicator-secondary-color);
+  --color-chart-indicator-color: var(--chart-indicator-color);
+  --color-chart-scale-pattern-color: var(--chart-scale-pattern-color);
+  --color-chart-scale-01: var(--chart-scale-01);
+  --color-chart-scale-mix: var(--chart-scale-mix);
+  --color-chart-label: var(--chart-label);
+  --color-chart-marker-foreground: var(--chart-marker-foreground);
+  --color-chart-marker-border: var(--chart-marker-border);
+  --color-chart-marker-background: var(--chart-marker-background);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-crosshair: var(--chart-crosshair);
+  --color-chart-foreground-muted: var(--chart-foreground-muted);
+  --color-chart-foreground: var(--chart-foreground);
+  --color-chart-background: var(--chart-background);
+  --color-chart-negative: var(--chart-negative);
+  --color-chart-positive: var(--chart-positive);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  background: #e9f5e8;
+}
+
+body {
+  margin: 0;
+  background: #e9f5e8;
+  color: #12331f;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #aeeea6;
+  color: #082e12;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary, #1f7a33);
+  outline-offset: 2px;
+}
+
+/* Center slotted icons/images inside M3eShape clip-path wrappers */
+m3e-shape > m3e-icon,
+m3e-shape > .noma-weather-img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+/* Rich botanical green canvas */
+.noma-root {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% -6%, rgba(139, 195, 74, 0.28), transparent 36%),
+    radial-gradient(circle at 90% 4%, rgba(76, 175, 80, 0.2), transparent 34%),
+    #e9f5e8;
+}
+
+.noma-main {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 30px 124px;
+}
+
+/* Luminous white-on-green Hero Surface (flat tonal layers, zero lazy shadows) */
+.noma-hero {
+  border-radius: 30px;
+  background: #ffffff;
+  padding: 24px;
+  scroll-snap-align: start;
+  scroll-margin-top: 14px;
+}
+
+.noma-action-section {
+  scroll-snap-align: start;
+  scroll-margin-top: 14px;
+}
+
+.noma-greeting {
+  padding: 2px 4px 16px;
+  scroll-margin-top: 24px;
+}
+
+.noma-greeting-title {
+  color: #10331c;
+  letter-spacing: -0.045em;
+}
+
+.noma-greeting-date {
+  margin: 8px 0 0;
+  color: #4f6b58;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.noma-block {
+  margin-top: 24px;
+}
+
+.noma-hero .noma-block {
+  margin-top: 8px;
+}
+
+.noma-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.noma-section-head h2,
+.noma-section-head h3 {
+  margin: 0;
+  color: #12331f;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.noma-section-head-inline {
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+/* Weather */
+.noma-weather-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.noma-weather-today {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  border: 0;
+  border-radius: 28px 18px 28px 18px;
+  background: linear-gradient(145deg, #dbf4d0 0%, #e2f2e7 100%);
+  padding: 14px 16px 13px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 280ms cubic-bezier(0.27, 1.06, 0.18, 1),
+    filter 200ms ease;
+}
+
+.noma-weather-today:hover {
+  transform: translateY(-2px) scale(1.006);
+  filter: brightness(0.985);
+}
+
+.noma-weather-today-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #2f5c3d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-weather-cta {
+  flex: 0 0 auto;
+  --m3e-button-container-height: 32px;
+}
+
+.noma-weather-cta-shape {
+  --m3e-shape-size: 18px;
+  --m3e-shape-container-color: rgba(255, 255, 255, 0.92);
+  color: #1f6b2e;
+  flex: 0 0 auto;
+}
+
+.noma-weather-cta-shape m3e-icon {
+  --m3e-icon-size: 12px;
+}
+
+.noma-uv {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 9999px;
+  background: var(--sun-soft);
+  color: #6b4e00;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-uv m3e-icon {
+  --m3e-icon-size: 15px;
+}
+
+.noma-weather-today-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.noma-weather-today-main > div > strong {
+  display: block;
+  color: #10331c;
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+}
+
+.noma-weather-today-main > div > span {
+  display: block;
+  margin-top: 6px;
+  color: #173e25;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.noma-weather-today-main > div > small {
+  display: block;
+  margin-top: 3px;
+  color: #42624f;
+  font-size: 10px;
+}
+
+.noma-weather-hero-shape {
+  --m3e-shape-size: 68px;
+  --m3e-shape-container-color: #ffffff;
+  flex: 0 0 auto;
+  animation: noma-weather-drift 6s ease-in-out infinite alternate;
+}
+
+@keyframes noma-weather-drift {
+  from {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(2px) rotate(3deg);
+  }
+}
+
+.noma-weather-img {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.noma-weather-img-hero {
+  width: 46px;
+  height: 46px;
+}
+
+.noma-weather-img-mini {
+  width: 26px;
+  height: 26px;
+}
+
+.noma-weather-img-cal {
+  width: 22px;
+  height: 22px;
+}
+
+.noma-weather-img-now {
+  width: 52px;
+  height: 52px;
+}
+
+/* Whole-day temperature curve inside Today */
+.noma-today-graph {
+  margin-top: 7px;
+}
+
+.noma-today-graph-canvas {
+  position: relative;
+  height: 76px;
+}
+
+.noma-today-graph-svg {
+  display: block;
+  width: 100%;
+  height: 76px;
+  overflow: visible;
+}
+
+.noma-today-graph-line {
+  stroke-dasharray: 760;
+  stroke-dashoffset: 760;
+  animation: noma-graph-draw 1100ms cubic-bezier(0.27, 1.06, 0.18, 1) forwards;
+}
+
+.noma-today-graph-area {
+  opacity: 0;
+  animation: noma-graph-fade 900ms ease 220ms forwards;
+}
+
+@keyframes noma-graph-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes noma-graph-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+.noma-today-graph-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 2.5px solid #1f6b2e;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.noma-today-graph-extreme {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 1px));
+  border-radius: 4px;
+  background: rgba(246, 251, 240, 0.72);
+  padding: 0 2px;
+  color: #17401f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  pointer-events: none;
+}
+
+.noma-today-graph-trough {
+  transform: translate(-50%, 4px);
+  color: #3d5f49;
+}
+
+.noma-today-graph-labels {
+  position: relative;
+  height: 12px;
+  margin-top: 3px;
+}
+
+.noma-today-graph-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: #4f6b58;
+  font-size: 9px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.noma-today-graph-tick[data-edge="start"] {
+  transform: translateX(0);
+}
+
+.noma-today-graph-tick[data-edge="end"] {
+  transform: translateX(-100%);
+}
+
+.noma-today-graph-empty {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: center;
+  color: #4f6b58;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Inline text stats: icon + label + bold value, separated by hairlines */
+.noma-weather-stat-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 7px;
+  color: #2f4d39;
+}
+
+.noma-weather-stat {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.noma-weather-stat m3e-icon {
+  --m3e-icon-size: 14px;
+  flex: 0 0 auto;
+  color: #2f6b3e;
+}
+
+.noma-weather-stat > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.noma-weather-stat strong {
+  color: #10331c;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.noma-weather-stat-sep {
+  width: 1px;
+  height: 13px;
+  flex: 0 0 auto;
+  background: rgba(16, 51, 28, 0.22);
+}
+
+.noma-sensor-readings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.noma-sensor-readings > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 7px 8px;
+  color: #3f5d4b;
+}
+
+.noma-sensor-readings m3e-icon {
+  color: #1f7a33;
+  --m3e-icon-size: 16px;
+}
+
+.noma-sensor-readings span {
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.noma-sensor-readings strong {
+  color: #12331f;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact tonal 2x3 forecast grid */
+.noma-week-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.noma-weather-mini {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  border: 0;
+  border-radius: 18px 14px 18px 14px;
+  padding: 9px 10px;
+  color: inherit;
+  text-align: left;
+  transition:
+    transform 240ms cubic-bezier(0.27, 1.06, 0.18, 1),
+    filter 200ms ease;
+}
+
+.noma-weather-mini:nth-child(2n) {
+  border-radius: 14px 18px 14px 18px;
+}
+
+.noma-weather-mini:hover {
+  transform: translateY(-1px) scale(1.015);
+  filter: brightness(0.975);
+}
+
+.noma-weather-mini-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.noma-weather-mini-top span {
+  color: #173b24;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-weather-mini-top small {
+  color: #42624f;
+  font-size: 9.5px;
+}
+
+.noma-weather-mini-icon-well {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  background: transparent;
+}
+
+.noma-weather-mini-foot {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.noma-weather-mini-foot strong,
+.noma-weather-mini > strong {
+  color: #10331c;
+  font-size: 16px;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.noma-weather-mini-foot strong small,
+.noma-weather-mini > strong small {
+  margin-left: 4px;
+  color: #43614e;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.noma-weather-mini-foot > small {
+  color: #3f5d4b;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.noma-mini-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.noma-dot-disease,
+.noma-dot-water {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.noma-dot-low {
+  background: #4caf50;
+}
+
+.noma-dot-watch {
+  background: #d79a2b;
+}
+
+.noma-dot-high {
+  background: #cf674f;
+}
+
+.noma-dot-water-low {
+  background: #81b7e8;
+}
+
+.noma-dot-water-medium {
+  background: #3b82b6;
+}
+
+.noma-dot-water-high {
+  background: #1b568f;
+}
+
+.noma-weather-tone-sun {
+  background: #fbf1cf;
+}
+
+.noma-weather-tone-rain {
+  background: #dceeff;
+}
+
+.noma-weather-tone-cloud {
+  background: #e7eef2;
+}
+
+.noma-weather-tone-cloud-sun {
+  background: #e3f3d5;
+}
+
+/* Advisory Conjoined Continuity Container: left header + toggle beside horizontal scroll strip */
+.noma-advisory-unit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Advisory Row: Sticky control card on left BESIDE separate outer sliding cards */
+.noma-advisory-carousel {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scroll-snap-type: x proximity;
+}
+
+.noma-advisory-sticky-card {
+  position: sticky;
+  z-index: 3;
+  left: 0;
+  display: flex;
+  min-width: 248px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 14px;
+  border-radius: 28px 16px 8px 6px;
+  background: #d3efe2;
+  padding: 18px 20px;
+  color: #0e3319;
+  scroll-snap-align: start;
+  transition: background-color 240ms ease;
+}
+
+@media (max-width: 640px) {
+  .noma-advisory-sticky-card {
+    position: static;
+    z-index: 0;
+  }
+}
+
+.noma-advisory-is-active .noma-advisory-sticky-card {
+  background: #9ce696;
+  color: #0a3114;
+}
+
+.noma-advisory-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.noma-advisory-sync-meta {
+  display: block;
+  color: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.78;
+}
+
+.noma-sync-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.noma-sync-toast m3e-icon {
+  --m3e-icon-size: 18px;
+  flex: 0 0 auto;
+}
+
+.noma-sync-toast-ok {
+  background: #dff5df;
+  color: #135320;
+}
+
+.noma-sync-toast-pending {
+  background: #ebf3fa;
+  color: #174978;
+}
+
+.noma-sync-toast-error {
+  background: #fde8e8;
+  color: #7f1d1d;
+}
+
+.noma-labs-container .noma-advisory-unit {
+  margin-top: 14px;
+}
+
+.noma-advisory-carousel .noma-module-card,
+.noma-advisory-carousel .noma-module-add {
+  scroll-snap-align: start;
+}
+
+.noma-advisory-blob {
+  --m3e-shape-size: 58px;
+  --m3e-shape-container-color: #1b6b46;
+  --m3e-shape-transition: clip-path 650ms cubic-bezier(0.27, 1.06, 0.18, 1), background-color 260ms ease;
+  color: #ffffff;
+  flex: 0 0 auto;
+  transition: transform 650ms cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+.noma-advisory-blob m3e-icon {
+  --m3e-icon-size: 26px;
+}
+
+.noma-advisory-blob-live {
+  --m3e-shape-container-color: #156e28;
+  color: #ffffff;
+  animation: noma-blob-breathe 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes noma-blob-breathe {
+  from {
+    transform: rotate(-14deg) scale(0.95);
+  }
+  to {
+    transform: rotate(22deg) scale(1.07);
+  }
+}
+
+.noma-advisory-title-group h2 {
+  margin: 0;
+  color: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.noma-mode-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #165e41;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.noma-advisory-is-active .noma-mode-switch-label {
+  color: #0d421a;
+}
+
+.noma-advisory-outer-card {
+  display: flex;
+  min-width: 178px;
+  flex: 1 0 178px;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 22px 22px 6px 6px;
+  background: #e5f4ed;
+  padding: 16px 18px;
+  scroll-snap-align: start;
+  transition: background-color 240ms ease;
+}
+
+.noma-advisory-outer-card:last-child {
+  border-radius: 22px 28px 6px 6px;
+}
+
+.noma-advisory-is-active .noma-advisory-outer-card {
+  background: #b5ebb0;
+}
+
+.noma-advisory-outer-card span {
+  display: block;
+  color: #1b6b46;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.noma-advisory-is-active .noma-advisory-outer-card span {
+  color: #115722;
+}
+
+.noma-advisory-outer-card strong {
+  display: block;
+  margin-top: 5px;
+  color: #10331c;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.noma-advisory-outer-card small {
+  display: block;
+  margin-top: 3px;
+  color: #466550;
+  font-size: 11px;
+}
+
+/* Conjoined 2-button bar directly below advisory card */
+.noma-advisory-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.noma-conjoined-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: #d8f2d3;
+  padding: 15px 18px;
+  color: #102a17;
+  text-align: left;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-radius 220ms ease;
+}
+
+.noma-conjoined-btn:hover {
+  filter: brightness(0.96);
+}
+
+.noma-conjoined-left {
+  border-radius: 6px 6px 6px 28px;
+}
+
+.noma-conjoined-right {
+  border-radius: 6px 6px 28px 6px;
+  background: #e1efe9;
+}
+
+.noma-conjoined-alert-tone {
+  background: #fae2c2;
+  color: #2b1d07;
+}
+
+/* Active control shifts Report log, Notifications & Continuity drawer into cohesive deeper mint-green */
+.noma-advisory-is-active .noma-conjoined-left {
+  background: #a4e89e;
+  color: #0b3415;
+}
+
+.noma-advisory-is-active .noma-conjoined-right {
+  background: #92df8b;
+  color: #0b3415;
+}
+
+.noma-advisory-is-active .noma-advisory-continuity-drawer {
+  background: #dff7dc;
+  color: #0b3415;
+}
+
+.noma-advisory-is-active .noma-advisory-feed-head,
+.noma-advisory-is-active .noma-advisory-feed-head m3e-button {
+  color: #115722;
+}
+
+.noma-advisory-expanded .noma-conjoined-left,
+.noma-advisory-expanded .noma-conjoined-right {
+  border-radius: 6px;
+}
+
+.noma-conjoined-active {
+  filter: brightness(0.94);
+}
+
+.noma-conjoined-btn m3e-icon {
+  color: currentColor;
+  flex: 0 0 auto;
+}
+
+.noma-conjoined-btn > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.noma-conjoined-btn strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.noma-conjoined-btn span {
+  display: block;
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+.noma-conjoined-arrow {
+  margin-left: auto;
+}
+
+.noma-advisory-continuity-drawer {
+  border-radius: 6px 6px 28px 28px;
+  background: #ffffff;
+  padding: 14px 18px 16px;
+  transition: background-color 240ms ease;
+  animation: noma-blur-in 240ms ease;
+}
+
+.noma-advisory-feed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: #3e5b47;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.noma-advisory-scroll-list {
+  display: flex;
+  max-height: 232px;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 4px;
+  padding-bottom: 16px;
+  mask-image: linear-gradient(to bottom, #000 84%, transparent);
+}
+
+/* Harmonized tonal severity rows (borderless, rich & legible) */
+.noma-log-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-radius: 18px;
+  background: #f2f8f1;
+  padding: 12px 14px;
+}
+
+.noma-log-critical {
+  background: #fae8e6;
+}
+
+.noma-log-warning {
+  background: #fdf2d4;
+}
+
+.noma-log-info {
+  background: #e6f2fa;
+}
+
+.noma-log-success {
+  background: #def6db;
+}
+
+.noma-log-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #3d634a;
+}
+
+.noma-log-critical .noma-log-icon {
+  color: #a62b22;
+}
+
+.noma-log-warning .noma-log-icon {
+  color: #8f6000;
+}
+
+.noma-log-info .noma-log-icon {
+  color: #2764a6;
+}
+
+.noma-log-success .noma-log-icon {
+  color: #1b6f2d;
+}
+
+.noma-log-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.noma-log-title strong {
+  color: #10331c;
+  font-size: 13px;
+}
+
+.noma-log-copy p {
+  margin: 3px 0 0;
+  color: #3e5947;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.noma-log-source {
+  display: block;
+  margin-top: 4px;
+  color: #5b7563;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.noma-log-row time {
+  flex: 0 0 auto;
+  color: #5b7563;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Labs Workspace Container — Seamless Tab-to-Content Color + Section Snapping */
+.noma-labs-container {
+  border-radius: 30px;
+  background: #d8efda;
+  padding: 22px;
+  scroll-snap-align: start;
+  scroll-margin-top: 14px;
+}
+
+.noma-labs-workspace-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px 14px;
+}
+
+.noma-labs-workspace-head p {
+  margin: 4px 0 0;
+  color: #345c3e;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.noma-lab-tabs {
+  position: sticky;
+  z-index: 25;
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  overflow-x: auto;
+  background: #d8efda;
+  padding: 6px 0 0;
+  transition: padding 180ms ease;
+}
+
+.noma-lab-tabs-compact {
+  padding: 6px;
+  border-radius: 16px;
+}
+
+.noma-lab-tab {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: rgba(255, 255, 255, 0.45);
+  padding: 12px 20px;
+  color: #385c42;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.noma-lab-tabs-compact .noma-lab-tab {
+  border-radius: 14px;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+.noma-lab-tab:hover:not(.noma-lab-tab-active) {
+  background: rgba(255, 255, 255, 0.72);
+  color: #10331c;
+}
+
+/* Active tab shares EXACT white surface color with .noma-lab-detail below */
+.noma-lab-tab-active.noma-lab-tab-active,
+.noma-lab-tab-active.noma-lab-tab-advisory,
+.noma-lab-tab-active.noma-lab-tab-offline {
+  background: #ffffff;
+  color: #144d21;
+}
+
+.noma-lab-detail,
+.noma-lab-detail-active,
+.noma-lab-detail-advisory,
+.noma-lab-detail-offline {
+  border-radius: 0 26px 26px 26px;
+  background: #ffffff;
+  padding: 22px;
+  transition: background-color 220ms ease;
+}
+
+.noma-lab-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.noma-lab-detail-head h3 {
+  margin: 0;
+  color: #10331c;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.noma-lab-detail-head p {
+  margin: 4px 0 0;
+  color: #4b6553;
+  font-size: 12px;
+}
+
+.noma-lab-summary-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  border-radius: 20px;
+  background: #f1f8ef;
+  padding: 14px 16px;
+  color: #3d5b47;
+  font-size: 13px;
+}
+
+.noma-lab-detail-advisory .noma-lab-summary-line {
+  background: #e9f5f0;
+}
+
+.noma-lab-detail-offline .noma-lab-summary-line {
+  background: #eff1f0;
+}
+
+.noma-lab-mini-stats {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 20px;
+}
+
+.noma-lab-mini-stats span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.noma-lab-mini-stats small {
+  color: #5b7563;
+  font-size: 10px;
+}
+
+.noma-lab-mini-stats strong {
+  color: #10331c;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Zero-shadow expressive tonal M3E Accordion (overrides ::slotted shadow DOM default on child panel) */
+.noma-lab-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.noma-lab-accordion m3e-expansion-panel {
+  --m3e-expansion-panel-container-color: #f0f8ee;
+  --m3e-expansion-panel-shape: 22px;
+  --m3e-expansion-panel-open-shape: 26px;
+  --m3e-expansion-panel-elevation: none;
+  --m3e-expansion-panel-open-elevation: none;
+  --m3e-expansion-header-collapsed-height: 54px;
+  --m3e-expansion-header-expanded-height: 58px;
+  --m3e-expansion-panel-content-padding: 0 18px 18px;
+}
+
+.noma-lab-detail-advisory .noma-lab-accordion m3e-expansion-panel {
+  --m3e-expansion-panel-container-color: #eaf5f1;
+}
+
+.noma-lab-detail-offline .noma-lab-accordion m3e-expansion-panel {
+  --m3e-expansion-panel-container-color: #eff1f0;
+}
+
+.noma-accordion-header {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  color: #10331c;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.noma-accordion-header m3e-icon {
+  color: #1f7a33;
+}
+
+.noma-accordion-header small {
+  margin-left: auto;
+  color: #526f5d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.noma-lab-panel {
+  padding-top: 4px;
+  animation: noma-blur-in 240ms ease;
+}
+
+.noma-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.noma-panel-head h3 {
+  margin: 0;
+  color: #466550;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.noma-collapsed-note {
+  margin: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 12px 14px;
+  color: #4b6553;
+  font-size: 12px;
+}
+
+/* Expressive borderless Modules rail with horizontal snapping */
+.noma-module-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 4px 10px;
+  mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  scroll-snap-type: x mandatory;
+}
+
+.noma-module-card {
+  position: relative;
+  display: flex;
+  width: 256px;
+  min-width: 256px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0;
+  border-radius: 26px 18px 24px 18px;
+  background: #ffffff;
+  padding: 16px;
+  scroll-snap-align: start;
+  transition:
+    transform 260ms cubic-bezier(0.27, 1.06, 0.18, 1),
+    filter 200ms ease;
+}
+
+.noma-module-card:nth-child(2n) {
+  border-radius: 18px 26px 18px 24px;
+}
+
+.noma-module-card:hover {
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(0.97);
+}
+
+.noma-module-card-active {
+  background: #d2f4ca;
+}
+
+/* Bubbly container animation dedicated to active module cards */
+.noma-module-bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.noma-bubble {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.noma-bubble-1 {
+  right: -18px;
+  top: -14px;
+  width: 96px;
+  height: 96px;
+  animation: noma-bubble-float-a 5.5s ease-in-out infinite alternate;
+}
+
+.noma-bubble-2 {
+  right: 36px;
+  bottom: 24px;
+  width: 62px;
+  height: 62px;
+  background: rgba(139, 195, 74, 0.28);
+  animation: noma-bubble-float-b 4.6s ease-in-out infinite alternate;
+}
+
+.noma-bubble-3 {
+  left: -14px;
+  bottom: -16px;
+  width: 74px;
+  height: 74px;
+  background: rgba(255, 255, 255, 0.42);
+  animation: noma-bubble-float-a 6.4s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes noma-bubble-float-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.94);
+  }
+  100% {
+    transform: translate3d(-10px, 12px, 0) scale(1.12);
+  }
+}
+
+@keyframes noma-bubble-float-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(12px, -14px, 0) scale(1.16);
+  }
+}
+
+.noma-module-card-advisory {
+  background: #dff0ea;
+}
+
+.noma-module-card-ready {
+  background: #fff3cc;
+}
+
+.noma-module-card-offline {
+  background: #e9ecea;
+  color: #36413b;
+}
+
+.noma-module-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.noma-module-card-shape {
+  --m3e-shape-size: 46px;
+  --m3e-shape-container-color: rgba(255, 255, 255, 0.88);
+  --m3e-shape-transition: clip-path 650ms cubic-bezier(0.27, 1.06, 0.18, 1), background-color 260ms ease;
+  color: #1b6f2d;
+  transition: transform 650ms cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+.noma-module-card-shape-live {
+  --m3e-shape-container-color: #1f7a33;
+  color: #ffffff;
+  animation: noma-module-shape-morph 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes noma-module-shape-morph {
+  from {
+    transform: rotate(-10deg) scale(0.95);
+  }
+  to {
+    transform: rotate(18deg) scale(1.08);
+  }
+}
+
+.noma-module-card-advisory .noma-module-card-shape {
+  color: #1d5d4a;
+}
+
+.noma-module-card-offline .noma-module-card-shape {
+  --m3e-shape-container-color: #dde2df;
+  color: #54605a;
+}
+
+.noma-module-offline-hero {
+  display: grid;
+  flex: 1;
+  min-height: 92px;
+  place-items: center;
+  padding: 12px 0;
+  color: #6d7771;
+}
+
+.noma-module-offline-hero m3e-icon {
+  --m3e-icon-size: 56px;
+}
+
+.noma-module-updated {
+  color: #4b6553;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.noma-module-card-offline .noma-module-updated {
+  color: #636e68;
+}
+
+.noma-module-card h4 {
+  margin: 12px 0 0;
+  color: #10331c;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.noma-module-card-offline h4 {
+  color: #323c37;
+}
+
+.noma-module-card > p {
+  margin: 3px 0 0;
+  color: #476552;
+  font-size: 11px;
+}
+
+.noma-module-card-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.noma-module-card-stats > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #476552;
+  font-size: 11px;
+}
+
+.noma-module-card-stats m3e-icon {
+  --m3e-icon-size: 16px;
+  color: #1f7a33;
+}
+
+.noma-module-card-stats span {
+  flex: 1;
+}
+
+.noma-module-card-stats strong {
+  color: #10331c;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.noma-module-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.noma-module-card-foot-offline {
+  padding-top: 6px;
+}
+
+.noma-offline-label {
+  color: #5a655f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-connected {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #1b6f2d;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.noma-connected m3e-icon {
+  --m3e-icon-size: 15px;
+}
+
+.noma-module-switch {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.noma-more-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  padding: 4px 2px;
+  color: #1b6f2d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-more-button m3e-icon {
+  --m3e-icon-size: 16px;
+}
+
+.noma-reconnect-right {
+  margin-left: auto;
+}
+
+.noma-inline-loader {
+  --m3e-loading-indicator-container-size: 20px;
+  --m3e-loading-indicator-active-indicator-size: 14px;
+}
+
+.noma-module-add {
+  display: flex;
+  width: 170px;
+  min-width: 170px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 26px;
+  background: #b8f0ad;
+  color: #0e3b17;
+  font-size: 12px;
+  font-weight: 800;
+  transition:
+    transform 240ms cubic-bezier(0.27, 1.06, 0.18, 1),
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.noma-module-add:hover {
+  transform: translateY(-2px);
+  background: #238636;
+  color: #ffffff;
+}
+
+.noma-add-shape {
+  --m3e-shape-size: 46px;
+  --m3e-shape-container-color: rgba(255, 255, 255, 0.84);
+  color: #1f7a33;
+}
+
+/* Expressive Lab Report Bento */
+.noma-report-bento-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.85fr);
+  gap: 12px;
+}
+
+.noma-report-hero-bento {
+  border-radius: 24px;
+  background: linear-gradient(145deg, #d7f7d0 0%, #e1f3ec 100%);
+  padding: 18px;
+}
+
+.noma-report-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.noma-report-hero-top h3 {
+  margin: 0;
+  color: #10331c;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.noma-brief-shape {
+  --m3e-shape-size: 40px;
+  --m3e-shape-container-color: #1f7a33;
+  color: #ffffff;
+}
+
+.noma-brief-sub {
+  display: block;
+  color: #466550;
+  font-size: 11px;
+}
+
+.noma-brief-ready-copy {
+  margin: 12px 0 0;
+  color: #10331c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.noma-report-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.noma-report-kpi-row > div {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 10px 12px;
+}
+
+.noma-report-kpi-row span {
+  display: block;
+  color: #466550;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.noma-report-kpi-row strong {
+  display: block;
+  margin-top: 3px;
+  color: #10331c;
+  font-size: 13px;
+}
+
+.noma-brief-driver-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.noma-brief-driver-pills span {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 5px 10px;
+  color: #10331c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.noma-report-risk-bento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 24px;
+  background: #fff4d2;
+  padding: 16px;
+  text-align: center;
+}
+
+.noma-report-bento-label {
+  color: #7c5600;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.noma-report-risk-bento strong {
+  color: #2f2000;
+  font-size: 15px;
+}
+
+.noma-report-risk-bento small {
+  color: #6b5219;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.noma-report-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.noma-report-card {
+  border-radius: 22px;
+  background: #f4faf3;
+  padding: 14px 16px;
+}
+
+.noma-report-card-wide {
+  grid-column: 1 / -1;
+}
+
+.noma-report-card h3 {
+  margin: 0 0 8px;
+  color: #10331c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.noma-report-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.noma-report-subtle {
+  color: #5b7563;
+  font-size: 11px;
+}
+
+.noma-chart-frame {
+  width: 100%;
+  min-height: 210px;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 12px;
+}
+
+/* Hourly Dew-Gap Condensation Risk Margin Timeline */
+.noma-dew-timeline {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 210px;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 14px;
+}
+
+.noma-dew-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: #4b6553;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.noma-dew-bars {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+  margin-top: 12px;
+}
+
+.noma-dew-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.noma-dew-gap-val {
+  color: #10331c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-dew-slider {
+  --m3e-slider-disabled-active-track-opacity: 1;
+  --m3e-slider-disabled-inactive-track-opacity: 1;
+  --m3e-slider-thumb-disabled-opacity: 1;
+  --m3e-slider-disabled-inactive-track-color: #edf5ec;
+  pointer-events: none;
+}
+
+.noma-dew-tone-safe {
+  --m3e-slider-disabled-active-track-color: #348f44;
+  --m3e-slider-thumb-disabled-color: #1f6b2e;
+}
+
+.noma-dew-tone-watch {
+  --m3e-slider-disabled-active-track-color: #d79a2b;
+  --m3e-slider-thumb-disabled-color: #9e6a00;
+  --m3e-slider-disabled-inactive-track-color: #fbf3de;
+}
+
+.noma-dew-tone-risk {
+  --m3e-slider-disabled-active-track-color: #cf674f;
+  --m3e-slider-thumb-disabled-color: #a63a24;
+  --m3e-slider-disabled-inactive-track-color: #fbeae6;
+}
+
+.noma-dew-col strong {
+  color: #10331c;
+  font-size: 11px;
+}
+
+.noma-dew-temps {
+  color: #5b7563;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.noma-donut-frame {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.noma-donut-legend {
+  display: flex;
+  min-width: 140px;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.noma-donut-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #4b6553;
+  font-size: 12px;
+}
+
+.noma-donut-value {
+  color: #10331c;
+  font-size: 12px;
+}
+
+.noma-accuracy-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.noma-accuracy-cell {
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 12px 14px;
+}
+
+.noma-accuracy-cell span {
+  display: block;
+  color: #1f7a33;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-accuracy-cell strong {
+  display: block;
+  margin: 4px 0 2px;
+  font-size: 16px;
+}
+
+.noma-accuracy-cell small {
+  color: #5b7563;
+  font-size: 11px;
+}
+
+/* Doctor — Seamless Connected Top Cards Merging into White Mobile Surface */
+.noma-source-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.noma-source-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.noma-source-card {
+  display: flex;
+  min-height: 158px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  border: 0;
+  border-radius: 26px;
+  padding: 18px;
+  text-align: left;
+  transition:
+    background-color 200ms ease,
+    border-radius 200ms ease,
+    transform 240ms cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+.noma-source-card:hover:not(.noma-source-tab-active) {
+  transform: translateY(-2px);
+}
+
+.noma-source-card-camera {
+  background: #d2f5ca;
+  color: #0f3a18;
+}
+
+.noma-source-card-drone {
+  background: #e7ede8;
+  color: #4d5f54;
+}
+
+/* Clicked top card turns crisp white and fuses cleanly into white panel below */
+.noma-source-tab-active {
+  border-radius: 26px 26px 0 0;
+  background: #ffffff;
+  color: #10331c;
+}
+
+.noma-doctor-connected-stage {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 24px;
+}
+
+.noma-stage-from-left {
+  border-radius: 0 24px 24px 24px;
+}
+
+.noma-stage-from-right {
+  border-radius: 24px 0 24px 24px;
+}
+
+.noma-source-big-shape {
+  --m3e-shape-size: 56px;
+  --m3e-shape-container-color: #d2f5ca;
+  color: #135a22;
+}
+
+.noma-source-card-drone .noma-source-big-shape {
+  --m3e-shape-container-color: #dde3de;
+  color: #4d5f54;
+}
+
+.noma-source-big-shape m3e-icon {
+  --m3e-icon-size: 28px;
+}
+
+.noma-source-card strong {
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+.noma-source-card small {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.noma-source-chevron,
+.noma-source-unavailable {
+  align-self: flex-end;
+  margin-top: auto;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-doctor-white-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: noma-blur-in 240ms ease;
+}
+
+.noma-mobile-capture-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.noma-mobile-action-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 20px;
+  background: #eff8ed;
+  padding: 14px 16px;
+  color: #10331c;
+  text-align: left;
+  transition:
+    background-color 180ms ease,
+    transform 200ms cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+.noma-mobile-action-tile:hover {
+  background: #dcf5d7;
+  transform: scale(1.015);
+}
+
+.noma-mobile-action-live {
+  background: #1f7a33;
+  color: #ffffff;
+}
+
+.noma-mobile-tile-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1f7a33;
+}
+
+.noma-mobile-action-tile strong {
+  display: block;
+  font-size: 14px;
+}
+
+.noma-mobile-action-tile small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.noma-live-cam-box {
+  border-radius: 20px;
+  background: #f1f8ef;
+  padding: 12px;
+}
+
+.noma-camera-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.noma-camera-choice {
+  display: flex;
+  min-height: 176px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  border-radius: 20px;
+  background: #ffffff;
+  padding: 16px;
+}
+
+.noma-camera-choice-live {
+  background: #c8f5be;
+  color: #0e3b17;
+}
+
+.noma-camera-choice-shape {
+  --m3e-shape-size: 40px;
+  --m3e-shape-container-color: #d2f5ca;
+  color: #135a22;
+}
+
+.noma-camera-choice strong {
+  font-size: 14px;
+}
+
+.noma-camera-choice p {
+  margin: 0;
+  color: #4b6553;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.noma-camera-choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.noma-recording-status {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.noma-recording-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1f7a33;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-recording-line i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #1f7a33;
+}
+
+.noma-camera-cta {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.noma-camera-cta m3e-button {
+  width: 100%;
+}
+
+.noma-camera-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  border-radius: 14px;
+  background: #fae8e6;
+  padding: 10px 12px;
+  color: #8c231c;
+  font-size: 12px;
+}
+
+.noma-media-selected {
+  border-radius: 20px;
+  background: #ffffff;
+  padding: 12px;
+  animation: noma-blur-in 220ms ease;
+}
+
+.noma-media-selected-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.noma-media-preview {
+  display: block;
+  width: 100%;
+  height: 250px;
+  border-radius: 14px;
+  background-color: #f1f8ef;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  object-fit: contain;
+}
+
+.noma-analysis-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 9px 0 0;
+  color: #4b6553;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.noma-analysis-note m3e-icon {
+  --m3e-icon-size: 17px;
+  color: #1f7a33;
+}
+
+.noma-drone-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 14px 16px;
+  color: #4b6553;
+}
+
+.noma-drone-panel > div {
+  flex: 1;
+}
+
+.noma-drone-panel strong {
+  display: block;
+  color: #10331c;
+  font-size: 13px;
+}
+
+.noma-drone-panel p {
+  margin: 3px 0 0;
+  font-size: 11px;
+}
+
+/* Plant Doctor — Single Studio Stage + White Viewfinder + Color Scan History */
+.noma-doctor-source-bar {
+  display: flex;
+  align-items: center;
+}
+
+.noma-camera-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 26px;
+  background: #dcf4d8;
+  padding: 14px;
+}
+
+.noma-camera-viewfinder {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #ffffff;
+  padding: 16px;
+}
+
+.noma-camera-idle {
+  display: flex;
+  min-height: 164px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.noma-camera-idle-shape {
+  --m3e-shape-size: 64px;
+  --m3e-shape-container-color: #d2f5ca;
+  color: #135a22;
+}
+
+.noma-camera-idle-shape m3e-icon {
+  --m3e-icon-size: 30px;
+}
+
+.noma-camera-idle strong {
+  color: #10331c;
+  font-size: 15px;
+}
+
+.noma-camera-idle span {
+  color: #4b6553;
+  font-size: 12px;
+}
+
+.noma-hidden-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.noma-camera-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.noma-camera-ready-tag {
+  margin-left: auto;
+  border-radius: 999px;
+  background: #ffffff;
+  padding: 5px 11px;
+  color: #1b6f2d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-recording-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #1f7a33;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.noma-recording-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #1f7a33;
+}
+
+/* Scan History inside dedicated tonal container on white Doctor panel */
+.noma-scan-history-container {
+  border-radius: 22px;
+  background: #eef6ed;
+  padding: 14px 14px 12px;
+}
+
+.noma-scan-history {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 6px;
+  mask-image: linear-gradient(to right, transparent, #000 10px, #000 calc(100% - 10px), transparent);
+  scroll-snap-type: x proximity;
+}
+
+.noma-scan-thumb-card {
+  width: 156px;
+  min-width: 156px;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: transform 220ms cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+.noma-scan-thumb-card:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.noma-scan-thumb-media {
+  position: relative;
+  display: flex;
+  height: 210px;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 12px;
+}
+
+.noma-scan-leaf-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.noma-scan-thumb-overlay {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+}
+
+.noma-scan-thumb-overlay strong {
+  font-size: 12px;
+}
+
+.noma-scan-thumb-overlay span {
+  margin-top: 2px;
+  font-size: 10px;
+  opacity: 0.9;
+}
+
+.noma-scan-art-s1 {
+  background:
+    radial-gradient(circle at 38% 36%, #d9a441 0 11%, transparent 13%),
+    radial-gradient(circle at 68% 58%, #5ca94f 0 22%, transparent 24%),
+    linear-gradient(140deg, #d7edd2, #9fd09a);
+}
+
+.noma-scan-art-s2 {
+  background:
+    radial-gradient(circle at 46% 32%, #8bc34a 0 18%, transparent 20%),
+    radial-gradient(circle at 66% 62%, #d19b38 0 10%, transparent 12%),
+    linear-gradient(140deg, #dff1d6, #b7dbb0);
+}
+
+.noma-scan-art-s3 {
+  background:
+    radial-gradient(circle at 36% 42%, #8bc34a 0 16%, transparent 18%),
+    radial-gradient(circle at 70% 54%, #4caf50 0 22%, transparent 24%),
+    linear-gradient(140deg, #d4f4ce, #a4de9d);
+}
+
+.noma-scan-art-s4 {
+  background:
+    radial-gradient(circle at 52% 45%, #b6c4b8 0 20%, transparent 22%),
+    linear-gradient(140deg, #e5ebe6, #cbd4cd);
+}
+
+.noma-scan-thumb-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 35, 20, 0.78), rgba(10, 35, 20, 0.06) 66%);
+}
+
+.noma-scan-thumb-media strong,
+.noma-scan-thumb-media > span:not(.noma-scan-thumb-scrim) {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+}
+
+.noma-scan-thumb-media strong {
+  font-size: 12px;
+}
+
+.noma-scan-thumb-media > span:not(.noma-scan-thumb-scrim) {
+  margin-top: 2px;
+  font-size: 10px;
+}
+
+.noma-scan-thumb-info-pill {
+  position: absolute;
+  z-index: 2;
+  right: 8px;
+  top: 8px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #10331c;
+}
+
+.noma-scan-thumb-info-pill m3e-icon {
+  --m3e-icon-size: 16px;
+}
+
+.noma-scan-thumb-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 3px 0;
+  color: #4b6553;
+  font-size: 12px;
+}
+
+.noma-scan-thumb-meta strong {
+  color: #10331c;
+}
+
+/* Scan Detail Scrim Modal */
+.noma-scan-scrim-layer {
+  position: fixed;
+  z-index: 130;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.noma-scan-scrim-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(11, 34, 17, 0.52);
+  backdrop-filter: blur(16px);
+  animation: noma-blur-in 200ms ease;
+}
+
+.noma-scan-scrim-card {
+  position: relative;
+  z-index: 1;
+  width: min(460px, 100%);
+  overflow: hidden;
+  border-radius: 28px;
+  background: #ffffff;
+  animation: noma-blur-in 240ms cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+.noma-scan-scrim-photo {
+  position: relative;
+  display: flex;
+  height: 210px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+}
+
+.noma-scan-scrim-close {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+}
+
+.noma-scan-scrim-photo-meta {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+}
+
+.noma-scan-scrim-photo-meta span {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.noma-scan-scrim-photo-meta h3 {
+  margin: 3px 0 0;
+  font-size: 20px;
+}
+
+.noma-scan-scrim-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+
+.noma-scan-scrim-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.noma-scan-scrim-facts > div {
+  border-radius: 16px;
+  background: #f1f8ef;
+  padding: 10px 12px;
+}
+
+.noma-scan-scrim-facts span,
+.noma-scan-scrim-block span {
+  display: block;
+  color: #466550;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.noma-scan-scrim-facts strong {
+  display: block;
+  margin-top: 3px;
+  color: #10331c;
+  font-size: 13px;
+}
+
+.noma-scan-scrim-block {
+  border-radius: 16px;
+  background: #f5faf4;
+  padding: 12px;
+}
+
+.noma-scan-scrim-action-box {
+  background: #dff5db;
+}
+
+.noma-scan-scrim-block p {
+  margin: 4px 0 0;
+  color: #10331c;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.noma-scan-scrim-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.noma-scan-scrim-foot small {
+  color: #5b7563;
+  font-size: 11px;
+}
+
+/* Floating Bottom Nav Pill + Separated Ask NOMA FAB outside */
+.noma-bottom-dock {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateX(-50%);
+}
+
+.noma-bottom-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  padding: 6px;
+  box-shadow: 0 12px 32px rgba(17, 66, 30, 0.16);
+}
+
+.noma-bottom-nav button {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  padding: 0 14px;
+  color: #4b6553;
+  font-size: 12px;
+  font-weight: 700;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    padding 260ms cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+.noma-bottom-nav button:hover {
+  background: #edf7eb;
+}
+
+.noma-bottom-nav .noma-nav-active {
+  background: #1f7a33;
+  color: #ffffff;
+  padding: 0 18px;
+}
+
+.noma-bottom-nav .noma-nav-active:hover {
+  background: #19682b;
+}
+
+.noma-ask-fab {
+  flex: 0 0 auto;
+  --m3e-fab-medium-container-height: 54px;
+  --m3e-fab-medium-label-text-font-size: 13px;
+  --m3e-fab-medium-label-text-font-weight: 700;
+  --m3e-fab-medium-icon-size: 20px;
+  --m3e-fab-medium-shape: 16px;
+}
+
+/* Ask NOMA full-screen blurred scrim + disjointed squircle continuity */
+.noma-ask-scrim-layer {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 20px 20px 24px;
+}
+
+.noma-ask-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(11, 34, 17, 0.46);
+  backdrop-filter: blur(18px);
+  animation: noma-blur-in 220ms ease;
+}
+
+.noma-ask-scrim-close {
+  position: fixed;
+  z-index: 122;
+  right: 22px;
+  bottom: 24px;
+  --m3e-fab-medium-container-height: 54px;
+  --m3e-fab-medium-shape: 16px;
+  animation: noma-drawer-in 260ms cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+.noma-ask-dock {
+  position: relative;
+  z-index: 121;
+  display: flex;
+  width: min(560px, calc(100vw - 96px));
+  flex-direction: column;
+  gap: 8px;
+  animation: noma-blur-in 240ms cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+.noma-ask-chips-float {
+  display: flex;
+  justify-content: center;
+}
+
+.noma-ask-response-card {
+  max-height: min(54vh, 420px);
+  overflow-y: auto;
+  border-radius: 26px 26px 8px 8px;
+  background: #ffffff;
+  padding: 18px;
+  animation: noma-blur-in 240ms ease;
+}
+
+.noma-ask-response-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.noma-ask-question {
+  color: #10331c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.noma-ask-lab-ref {
+  color: #4b6553;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.noma-ask-thinking {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  background: #eff9ed;
+  padding: 14px;
+  color: #1b6f2d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.noma-ask-blob-thinking {
+  --m3e-shape-size: 44px;
+  --m3e-shape-container-color: #1f7a33;
+  --m3e-shape-transition: clip-path 320ms cubic-bezier(0.27, 1.06, 0.18, 1);
+  color: #ffffff;
+  animation: noma-blob-breathe 1.6s ease-in-out infinite alternate;
+}
+
+.noma-ask-reply {
+  margin: 0;
+  border-radius: 18px;
+  background: #d7f5d0;
+  padding: 13px 15px;
+  color: #0e3b17;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.noma-ask-input-squircle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 26px;
+  background: #ffffff;
+  padding: 10px 12px 10px 16px;
+  transition: border-radius 220ms ease;
+}
+
+.noma-ask-dock-has-reply .noma-ask-input-squircle {
+  border-radius: 8px 8px 26px 26px;
+}
+
+.noma-ask-input-squircle m3e-icon {
+  color: #1f7a33;
+}
+
+.noma-ask-input-squircle input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 6px 4px;
+  color: #12331f;
+  font-size: 14px;
+  outline: none;
+}
+
+.noma-confirm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  border-radius: 20px;
+  background: #fff2cc;
+  color: #3d2a00;
+  padding: 14px;
+}
+
+.noma-confirm-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.noma-confirm-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #8f6000;
+}
+
+.noma-confirm-eyebrow {
+  display: block;
+  color: #8f6000;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.noma-confirm-head strong {
+  font-size: 12px;
+}
+
+.noma-confirm-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.noma-confirm-meta span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.noma-confirm-meta p {
+  margin: 2px 0 0;
+  line-height: 1.45;
+}
+
+.noma-confirm-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.noma-confirm-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1b6f2d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.noma-ask-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #e3efe5;
+  padding: 10px 12px;
+}
+
+.noma-ask-input input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  border-radius: 999px;
+  background: #f1f8ef;
+  padding: 10px 14px;
+  color: #12331f;
+  font-size: 12px;
+  outline: none;
+}
+
+/* Right-side Sheet / Drawer */
+.noma-drawer-layer {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+}
+
+.noma-drawer-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(12, 34, 18, 0.36);
+  backdrop-filter: blur(4px);
+}
+
+.noma-drawer {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  width: min(620px, calc(100vw - 20px));
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #f1f8ef;
+  box-shadow: -16px 12px 42px rgba(17, 66, 30, 0.22);
+  animation: noma-drawer-in 260ms cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+.noma-drawer-wide {
+  width: calc(100vw - 44px);
+  max-width: 1080px;
+}
+
+.noma-drawer-page {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  max-width: none;
+  border-radius: 0;
+}
+
+.noma-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  background: #ffffff;
+  padding: 20px 22px 16px;
+}
+
+.noma-eyebrow {
+  margin: 0 0 4px;
+  color: #1f7a33;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.noma-drawer-title {
+  color: #10331c;
+}
+
+.noma-drawer-subtitle {
+  margin: 4px 0 0;
+  color: #4b6553;
+  font-size: 13px;
+}
+
+.noma-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px 26px;
+}
+
+.noma-drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.noma-drawer-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.noma-drawer-intro h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.noma-drawer-intro p {
+  margin: 3px 0 0;
+  color: #4b6553;
+  font-size: 12px;
+}
+
+.noma-drawer-updated {
+  color: #4b6553;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.noma-config,
+.noma-offline-panel,
+.noma-recommendation,
+.noma-drawer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-radius: 22px;
+  background: #ffffff;
+  padding: 18px;
+}
+
+.noma-focus-settings .noma-config {
+  background: #edf9ea;
+}
+
+.noma-config-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.noma-config-head h4,
+.noma-drawer-section h4 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.noma-config-derived,
+.noma-config-sub {
+  display: block;
+  margin-top: 2px;
+  color: #4b6553;
+  font-size: 11px;
+}
+
+.noma-config-head strong {
+  color: #1f7a33;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.noma-config-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.noma-config-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.noma-config-synced {
+  background: #def6db;
+  color: #135a22;
+}
+
+.noma-config-pending {
+  background: #fdf2d4;
+  color: #8f6000;
+}
+
+.noma-offline-panel {
+  background: #e9ecea;
+  color: #36413b;
+}
+
+.noma-offline-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+}
+
+.noma-recommendation {
+  flex-direction: row;
+  align-items: flex-start;
+  background: #dff0ea;
+  color: #133c2e;
+}
+
+.noma-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.noma-detail-grid > div {
+  border-radius: 14px;
+  background: #f1f8ef;
+  padding: 10px 12px;
+}
+
+.noma-detail-grid span {
+  display: block;
+  color: #4b6553;
+  font-size: 10px;
+}
+
+.noma-detail-grid strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+}
+
+.noma-drawer-note {
+  margin: 0;
+  color: #4b6553;
+  font-size: 12px;
+}
+
+.noma-drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Weather Drawer Month Calendar */
+.noma-weather-prediction {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 22px;
+  padding: 16px;
+}
+
+.noma-weather-prediction-shape {
+  --m3e-shape-size: 62px;
+  --m3e-shape-container-color: rgba(255, 255, 255, 0.85);
+  flex: 0 0 auto;
+}
+
+.noma-weather-prediction span {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-weather-prediction strong {
+  display: block;
+  font-size: 20px;
+}
+
+.noma-weather-prediction p {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+
+.noma-weather-prediction small {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  opacity: 0.78;
+}
+
+/* Weather Drawer Month Jumps & Scrollable Calendar */
+.noma-month-jump-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.noma-scroll-cue {
+  color: #4b6553;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-month-scroll {
+  height: min(64vh, 580px);
+  overflow-y: auto;
+  border-radius: 24px;
+  background: #ffffff;
+  padding: 0 14px;
+  scroll-snap-type: y proximity;
+  mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 92%, transparent);
+}
+
+.noma-month {
+  padding: 16px 0 22px;
+  scroll-snap-align: start;
+}
+
+.noma-month-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.noma-month-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.noma-month-head span {
+  color: #4b6553;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.noma-month-current .noma-month-head h3 {
+  color: #1f7a33;
+}
+
+.noma-weekday-row,
+.noma-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.noma-weekday-row {
+  margin-bottom: 6px;
+  color: #4b6553;
+  font-size: 10px;
+  text-align: center;
+}
+
+.noma-empty-day {
+  min-height: 58px;
+}
+
+.noma-month-day {
+  display: flex;
+  min-height: 58px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  border-radius: 14px;
+  font-size: 10px;
+  cursor: pointer;
+  transition:
+    transform 180ms cubic-bezier(0.27, 1.06, 0.18, 1),
+    filter 160ms ease;
+}
+
+.noma-month-day:hover {
+  transform: scale(1.04);
+  filter: brightness(0.95);
+}
+
+.noma-month-day-selected {
+  background: #1f7a33;
+  color: #ffffff;
+}
+
+.noma-month-day-selected small,
+.noma-month-day-selected span,
+.noma-month-day-selected strong {
+  color: #ffffff;
+}
+
+/* M3E Slider headroom & rich expressive track (horizontal vs vertical) */
+m3e-slider {
+  display: block;
+  width: 100%;
+  padding-top: 18px;
+  --m3e-slider-active-track-color: #1f7a33;
+  --m3e-slider-inactive-track-color: #d6eed4;
+  --m3e-slider-thumb-color: #1f7a33;
+}
+
+m3e-slider[orientation="vertical"] {
+  width: auto;
+  height: 112px;
+  padding-top: 0;
+}
+
+.noma-month-day small {
+  font-size: 9px;
+  opacity: 0.78;
+}
+
+.noma-log-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.noma-log-list-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.noma-scan-history-drawer {
+  flex-direction: column;
+}
+
+.noma-scan-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 12px 14px;
+}
+
+.noma-scan-thumb-shape {
+  --m3e-shape-size: 42px;
+  --m3e-shape-container-color: #d2f5ca;
+  color: #135a22;
+  flex: 0 0 auto;
+}
+
+.noma-scan-card > div {
+  flex: 1;
+}
+
+.noma-scan-card strong {
+  display: block;
+  font-size: 13px;
+}
+
+.noma-scan-card span {
+  display: block;
+  margin-top: 2px;
+  color: #4b6553;
+  font-size: 11px;
+}
+
+.noma-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 12px 6px;
+}
+
+.noma-empty-shape {
+  --m3e-shape-size: 62px;
+  --m3e-shape-container-color: #d2f5ca;
+  color: #135a22;
+}
+
+.noma-empty-state h3 {
+  margin: 12px 0 4px;
+  font-size: 18px;
+}
+
+.noma-empty-state p {
+  margin: 0;
+  color: #4b6553;
+  font-size: 13px;
+}
+
+.noma-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.noma-form-grid m3e-form-field {
+  width: 100%;
+}
+
+/* Pale No-Data State Cards (-- instead of fake numbers) */
+.noma-card-nodata,
+.noma-advisory-outer-card.noma-card-nodata {
+  background: #f2f4f2 !important;
+  color: #707b74 !important;
+}
+
+.noma-card-nodata strong {
+  color: #626d66 !important;
+}
+
+.noma-card-nodata small,
+.noma-card-nodata span {
+  color: #7c8780;
+}
+
+/* Tap-activated InfoTip Glossary Button & Popover */
+.noma-stat-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.noma-infotip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.noma-infotip-btn {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(16, 51, 28, 0.08);
+  padding: 0;
+  color: #2f5c3d;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.noma-infotip-btn:hover {
+  background: rgba(16, 51, 28, 0.16);
+  transform: scale(1.08);
+}
+
+.noma-infotip-btn m3e-icon {
+  --m3e-icon-size: 13px;
+}
+
+.noma-infotip-layer {
+  position: fixed;
+  z-index: 160;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.noma-infotip-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(11, 34, 17, 0.34);
+  backdrop-filter: blur(4px);
+}
+
+.noma-infotip-popover {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(360px, 100%);
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 22px;
+  background: #ffffff;
+  padding: 16px 18px;
+  color: #10331c;
+  text-align: left;
+  animation: noma-blur-in 180ms ease;
+}
+
+.noma-infotip-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.noma-infotip-head strong {
+  flex: 1;
+  color: #10331c;
+  font-size: 14px;
+}
+
+.noma-infotip-model-tag,
+.noma-model-pill {
+  border-radius: 999px;
+  background: #e5eef7;
+  padding: 2px 7px;
+  color: #22548a;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.noma-infotip-detail {
+  color: #2f4d39;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.noma-infotip-used {
+  border-radius: 12px;
+  background: #eef7ed;
+  padding: 8px 10px;
+  color: #1b6f2d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Weather Header & Storm Pill */
+.noma-weather-head-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.noma-weather-source-tag {
+  border-radius: 999px;
+  background: #eff7ee;
+  padding: 4px 10px;
+  color: #266b35;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-storm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  background: #fce5d9;
+  padding: 4px 10px;
+  color: #8f3018;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-storm-pill m3e-icon {
+  --m3e-icon-size: 15px;
+}
+
+/* Full Weather Sidepanel (Section 9 Layout) */
+.noma-weather-today-drawer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.noma-weather-today-drawer-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.noma-weather-today-drawer-id strong {
+  display: block;
+  font-size: 19px;
+  color: #10331c;
+}
+
+.noma-weather-today-drawer-id small {
+  color: #466550;
+  font-size: 11px;
+}
+
+.noma-weather-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.noma-weather-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 5px 10px;
+  color: #10331c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-weather-drawer-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.noma-weather-drawer-mini-grid > div {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 9px 10px;
+}
+
+.noma-weather-drawer-mini-grid span {
+  color: #466550;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.noma-weather-drawer-mini-grid strong {
+  display: block;
+  margin-top: 2px;
+  color: #10331c;
+  font-size: 13px;
+}
+
+.noma-weather-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.noma-strip-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #4b6553;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-strip-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.noma-day-strip-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+  mask-image: linear-gradient(to right, transparent, #000 10px, #000 calc(100% - 10px), transparent);
+  scroll-snap-type: x proximity;
+}
+
+.noma-strip-day-card {
+  display: flex;
+  min-width: 90px;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border: 0;
+  border-radius: 18px;
+  padding: 9px 8px;
+  text-align: center;
+  scroll-snap-align: start;
+  transition: transform 180ms cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+.noma-strip-day-card:hover {
+  transform: translateY(-2px);
+}
+
+.noma-strip-day-selected {
+  background: #1f7a33 !important;
+  color: #ffffff !important;
+}
+
+.noma-strip-day-selected span,
+.noma-strip-day-selected strong,
+.noma-strip-day-selected small {
+  color: #ffffff !important;
+}
+
+.noma-strip-day-selected .noma-strip-day-icon {
+  background: #ffffff;
+}
+
+.noma-strip-day-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.noma-strip-day-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #173b24;
+}
+
+.noma-strip-day-card strong {
+  font-size: 13px;
+  color: #10331c;
+}
+
+.noma-strip-day-card small {
+  font-size: 10.5px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.noma-strip-day-meta {
+  color: #3f5d4b;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.noma-weather-hourly-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 22px;
+  background: #ffffff;
+  padding: 16px;
+}
+
+.noma-weather-hourly-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.noma-weather-hourly-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.noma-weather-hourly-head small {
+  color: #4b6553;
+  font-size: 11px;
+}
+
+.noma-weather-metric-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.noma-weather-metric-row > span {
+  color: #42624f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-selected-day-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.noma-selected-day-facts > div {
+  border-radius: 14px;
+  background: #f3f9f2;
+  padding: 9px 10px;
+}
+
+.noma-selected-day-facts span {
+  color: #466550;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.noma-selected-day-facts strong {
+  display: block;
+  margin-top: 2px;
+  color: #10331c;
+  font-size: 12px;
+}
+
+.noma-weather-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.noma-insight-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 13px 14px;
+}
+
+.noma-insight-tile span {
+  color: #1b6b46;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.noma-insight-tile strong {
+  color: #10331c;
+  font-size: 14px;
+}
+
+.noma-insight-tile small {
+  color: #4b6553;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.noma-insight-alert {
+  background: #fce7df;
+}
+
+/* Lab Sensor Matrix & Recharts Empty States */
+.noma-sensor-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.noma-sensor-matrix-cell {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 9px 11px;
+}
+
+.noma-sensor-matrix-cell span {
+  color: #466550;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.noma-sensor-matrix-cell strong {
+  display: block;
+  margin-top: 2px;
+  color: #10331c;
+  font-size: 13px;
+}
+
+.noma-rechart-wrap {
+  width: 100%;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 10px 8px 4px;
+}
+
+.noma-chart-nodata,
+.noma-gauge-empty {
+  display: grid;
+  min-height: 140px;
+  place-content: center;
+  gap: 4px;
+  border-radius: 16px;
+  background: #f2f4f2;
+  color: #6b766f;
+  text-align: center;
+}
+
+.noma-chart-nodata strong,
+.noma-gauge-empty strong {
+  font-size: 22px;
+}
+
+.noma-chart-nodata span,
+.noma-gauge-empty span {
+  font-size: 11px;
+}
+
+/* Fintech Analytics Architecture (Report & 2-Column Sidepanel) */
+.noma-fin-report {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.noma-fin-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.noma-fin-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 20px;
+  background: #f5f7f5;
+  padding: 14px 16px;
+}
+
+.noma-fin-kpi-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #1f6b2e;
+}
+
+.noma-fin-kpi-icon m3e-icon {
+  --m3e-icon-size: 17px;
+}
+
+.noma-fin-kpi-label {
+  color: #5b6a61;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.noma-fin-kpi-valrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.noma-fin-kpi-valrow strong {
+  color: #102a17;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.noma-fin-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.noma-fin-pill-good {
+  background: #d9f99d;
+  color: #2f5e0c;
+}
+
+.noma-fin-pill-watch {
+  background: #fef08a;
+  color: #713f12;
+}
+
+.noma-fin-pill-nodata {
+  background: #e5e7eb;
+  color: #6b7280;
+}
+
+.noma-fin-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.noma-fin-bottom-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.noma-fin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 22px;
+  background: #f5f7f5;
+  padding: 16px;
+}
+
+.noma-fin-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.noma-fin-card-title {
+  color: #5b6a61;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.noma-fin-card-head strong {
+  display: block;
+  margin-top: 2px;
+  color: #102a17;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Fintech Cascade Funnel */
+.noma-fin-funnel {
+  display: grid;
+  height: 118px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 6px;
+}
+
+.noma-fin-funnel-col {
+  display: flex;
+  height: 100%;
+  align-items: flex-end;
+}
+
+.noma-fin-funnel-block {
+  display: grid;
+  width: 100%;
+  min-height: 28px;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: height 280ms ease;
+}
+
+.noma-fin-funnel-legend {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.noma-fin-funnel-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 6px 8px;
+  color: #36453c;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.noma-fin-legend-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+}
+
+/* Fintech Semi-Arc Segmented Gauge */
+.noma-semi-gauge-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 6px 0 2px;
+}
+
+.noma-semi-gauge-svg {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  overflow: visible;
+}
+
+.noma-semi-gauge-center {
+  position: absolute;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.noma-semi-gauge-center strong {
+  color: #102a17;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.noma-semi-gauge-center span {
+  color: #6b7280;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.noma-fin-arc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto;
+  color: #4b5c52;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.noma-fin-arc-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.noma-fin-arc-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+/* Fintech Tabbed Proportional Horizontal Bars */
+.noma-fin-tabs-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+
+.noma-fin-tabs-row button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 4px 2px 6px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.noma-fin-tabs-row .noma-fin-tab-active {
+  color: #102a17;
+  box-shadow: inset 0 -2px 0 #1f7a33;
+}
+
+.noma-fin-tab-meta {
+  margin-left: auto;
+  color: #6b7280;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.noma-fin-ranked-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.noma-fin-ranked-row {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.noma-fin-ranked-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 10px;
+  background: #dbeafe;
+  transition: width 320ms ease;
+}
+
+.noma-fin-ranked-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  color: #1e293b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.noma-fin-ranked-content m3e-icon {
+  --m3e-icon-size: 15px;
+  color: #334155;
+}
+
+.noma-fin-ranked-content strong {
+  margin-left: auto;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noma-fin-chart-foot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.noma-fin-chart-foot-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.noma-fin-chart-foot > div {
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 8px 10px;
+}
+
+.noma-fin-chart-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.noma-fin-chart-foot i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.noma-fin-chart-foot strong {
+  display: block;
+  margin-top: 2px;
+  color: #102a17;
+  font-size: 13px;
+}
+
+/* Weather Sidepanel: calm summary, strip, chart, and rules */
+.noma-weather-now-panel {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: 16px;
+  border-radius: 24px;
+  background: linear-gradient(140deg, #e2f5dc 0%, #f4fbf2 100%);
+  padding: 16px 18px;
+}
+
+.noma-weather-now-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.noma-weather-now-shape {
+  --m3e-shape-size: 76px;
+  --m3e-shape-container-color: #ffffff;
+  flex: 0 0 auto;
+}
+
+.noma-weather-now-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #3f5d4b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.noma-weather-now-temp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 1px;
+}
+
+.noma-weather-now-temp strong {
+  color: #10331c;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.noma-weather-now-temp span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #234b31;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.noma-weather-now-copy > small {
+  display: block;
+  margin-top: 4px;
+  color: #42624f;
+  font-size: 10.5px;
+}
+
+.noma-weather-now-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 10px 2px;
+}
+
+.noma-weather-now-facts > div {
+  min-width: 0;
+  padding: 0 10px;
+}
+
+.noma-weather-now-facts > div + div {
+  border-left: 1px solid #e1eee1;
+}
+
+.noma-weather-now-facts span {
+  color: #42624f;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.noma-weather-now-facts strong {
+  display: block;
+  margin-top: 2px;
+  color: #10331c;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.noma-weather-now-facts small {
+  display: block;
+  margin-top: 1px;
+  color: #4b6553;
+  font-size: 10px;
+}
+
+.noma-weather-drawer .noma-fin-card {
+  border-radius: 24px;
+  background: #ffffff;
+}
+
+.noma-weather-rule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.noma-weather-rule-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 14px;
+  background: #f3f9f2;
+  padding: 8px 10px;
+}
+
+.noma-weather-rule-icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 46% 54% 48% 52% / 54% 46% 54% 46%;
+  background: #e3f4dd;
+  color: #1f6b2e;
+}
+
+.noma-weather-rule-icon m3e-icon {
+  --m3e-icon-size: 16px;
+}
+
+.noma-weather-rule-label {
+  flex: 1;
+  min-width: 0;
+  color: #2f4d39;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.noma-weather-rule-row strong {
+  max-width: 46%;
+  color: #10331c;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.noma-weather-credit {
+  margin: 0;
+  padding: 0 4px;
+  color: #526b5b;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* 2-Column Wide Weather Sidepanel Grid */
+.noma-weather-panel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.noma-weather-panel-main,
+.noma-weather-panel-side {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Animations */
+@keyframes noma-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes noma-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .noma-weather-layout,
+  .noma-weather-now-panel,
+  .noma-advisory-split-head,
+  .noma-fin-kpi-row,
+  .noma-fin-trio,
+  .noma-fin-bottom-charts,
+  .noma-weather-panel-grid,
+  .noma-report-bento-top,
+  .noma-report-bento-grid,
+  .noma-report-kpi-row,
+  .noma-sensor-matrix,
+  .noma-weather-drawer-mini-grid,
+  .noma-selected-day-facts,
+  .noma-weather-insights-grid,
+  .noma-mobile-capture-bar,
+  .noma-form-grid,
+  .noma-accuracy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .noma-main {
+    padding: 16px 14px 116px;
+  }
+
+  .noma-hero,
+  .noma-advisory-card,
+  .noma-labs-container {
+    border-radius: 24px;
+    padding: 16px;
+  }
+
+  .noma-advisory-card {
+    border-radius: 24px 24px 6px 6px;
+  }
+
+  .noma-ask-scrim-layer {
+    padding-bottom: 92px;
+  }
+
+  .noma-ask-dock {
+    width: calc(100vw - 24px);
+  }
+
+  .noma-sensor-readings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .noma-weather-today {
+    padding: 14px;
+  }
+
+  .noma-weather-today-main > div > strong {
+    font-size: 46px;
+  }
+
+  .noma-weather-hero-shape {
+    --m3e-shape-size: 72px;
+  }
+
+  .noma-weather-img-hero {
+    width: 48px;
+    height: 48px;
+  }
+
+  .noma-weather-layout {
+    gap: 8px;
+  }
+
+  .noma-week-grid {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 2px 6px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 6px,
+      #000 calc(100% - 6px),
+      transparent
+    );
+  }
+
+  .noma-weather-mini {
+    flex: 0 0 88px;
+    width: 88px;
+    scroll-snap-align: start;
+  }
+
+  .noma-weather-mini-icon-well {
+    width: 34px;
+    height: 34px;
+  }
+
+  .noma-weather-img-mini {
+    width: 28px;
+    height: 28px;
+  }
+
+  .noma-weather-now-panel {
+    padding: 14px;
+  }
+
+  .noma-weather-now-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 10px;
+  }
+
+  .noma-weather-now-facts > div {
+    padding: 0 8px;
+  }
+
+  .noma-weather-now-facts > div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .noma-weather-rule-row {
+    flex-wrap: wrap;
+  }
+
+  .noma-weather-rule-row strong {
+    max-width: none;
+    margin-left: 37px;
+    text-align: left;
+  }
+
+  .noma-lab-summary-line {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .noma-donut-frame,
+  .noma-risk-line {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .noma-drawer,
+  .noma-drawer-wide {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    max-width: none;
+    border-radius: 0;
+  }
+
+  .noma-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
