@@ -6,6 +6,7 @@ import { DrawerRouter, type DrawerState } from "@/components/noma/drawers";
 import { LabsSection, type LabView } from "@/components/noma/labs-section";
 import { M3eFab, M3eTheme, NomaIcon } from "@/components/noma/m3e";
 import { Greeting, WeatherSection } from "@/components/noma/weather-section";
+import { ScanProvider } from "@/components/noma/scan-store";
 import type { Lab, LabMode } from "@/types/lab";
 import type { WeatherBundle } from "@/lib/weather";
 
@@ -628,17 +629,18 @@ export function NomaDashboard({ initialLabs }: { initialLabs: Lab[] }) {
   }
 
   return (
-    <M3eTheme
-      color="#4CAF50"
-      motion="expressive"
-      scheme="light"
-      strongFocus
-      variant="vibrant"
-    >
-      <div
-        className="noma-root"
-        data-weather={weather?.current.icon ?? "unknown"}
+    <ScanProvider>
+      <M3eTheme
+        color="#4CAF50"
+        motion="expressive"
+        scheme="light"
+        strongFocus
+        variant="vibrant"
       >
+        <div
+          className="noma-root"
+          data-weather={weather?.current.icon ?? "unknown"}
+        >
         <main className="noma-main">
           <section className="noma-hero" id="top">
             <Greeting weather={weather} />
@@ -659,6 +661,7 @@ export function NomaDashboard({ initialLabs }: { initialLabs: Lab[] }) {
             }
             onOpenLog={(lab) => setDrawer({ kind: "actions", lab })}
             onReconnectSuccess={handleReconnectSuccess}
+            onScanDetail={(scan) => setDrawer({ kind: "scan-detail", scan })}
             onScanHistory={() => setDrawer({ kind: "scan-history" })}
             onToggleLabAuto={handleToggleLabAuto}
             onToggleModuleEnabled={handleToggleModuleEnabled}
@@ -714,6 +717,7 @@ export function NomaDashboard({ initialLabs }: { initialLabs: Lab[] }) {
           weather={weather}
         />
       </div>
-    </M3eTheme>
+      </M3eTheme>
+    </ScanProvider>
   );
 }

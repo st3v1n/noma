@@ -20,7 +20,7 @@ import {
   M3eSwitch,
   NomaIcon,
 } from "@/components/noma/m3e";
-import { accuracyLeads, scanHistory } from "@/lib/noma-mock";
+import { useScans } from "@/components/noma/scan-store";
 import type {
   Lab,
   LabModule,
@@ -116,9 +116,8 @@ function ModuleCard({
   return (
     <article
       aria-label={`${module.name}, ${statusLabel(module.status)}`}
-      className={`noma-module-card noma-module-card-${module.status} ${
-        connection === "connected" ? "noma-module-card-connected" : ""
-      }`}
+      className={`noma-module-card noma-module-card-${module.status} ${connection === "connected" ? "noma-module-card-connected" : ""
+        }`}
       onClick={() => onOpen("info")}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
@@ -139,9 +138,8 @@ function ModuleCard({
 
       <div className="noma-module-card-head">
         <M3eShape
-          className={`noma-module-card-shape ${
-            isBubblyActive ? "noma-module-card-shape-active" : ""
-          }`}
+          className={`noma-module-card-shape ${isBubblyActive ? "noma-module-card-shape-active" : ""
+            }`}
           name={moduleShapeName(shapeSeed)}
         >
           <NomaIcon
@@ -254,7 +252,7 @@ function LabReportPanel({
   lab: Lab;
   weather: WeatherBundle | null;
 }) {
-  const [rankTab, setRankTab] = useState<"insights" | "mae">("insights");
+  const [rankTab, setRankTab] = useState<"insights" | "device">("insights");
   const todayDay = weather
     ? (weather.days[weather.todayIndex] ?? weather.days[0])
     : null;
@@ -282,14 +280,14 @@ function LabReportPanel({
   const ventOk =
     weather && dewPtIn !== null
       ? weather.current.dewPoint <= dewPtIn - 1 &&
-        weather.current.temp >= lab.optimalMinC - 3 &&
-        weather.current.temp <= lab.optimalMaxC + 3
+      weather.current.temp >= lab.optimalMinC - 3 &&
+      weather.current.temp <= lab.optimalMaxC + 3
       : null;
 
   const outsideGap = todayDay
     ? Number(
-        Math.max(0, weather!.current.temp - weather!.current.dewPoint).toFixed(1),
-      )
+      Math.max(0, weather!.current.temp - weather!.current.dewPoint).toFixed(1),
+    )
     : null;
 
   const kpiCards: {
@@ -301,43 +299,43 @@ function LabReportPanel({
     nodata: boolean;
     tip: Parameters<typeof InfoTip>[0]["entryKey"];
   }[] = [
-    {
-      icon: "thermostat",
-      label: "Indoor air",
-      value: lab.airTemp !== null ? `${lab.airTemp}°C` : "--",
-      pill: `Target ${lab.optimalMinC}–${lab.optimalMaxC}°`,
-      pillTone: lab.airTemp === null ? "nodata" : "good",
-      nodata: lab.airTemp === null,
-      tip: "air_temp_in",
-    },
-    {
-      icon: "water_drop",
-      label: "Inside VPD · RH",
-      value: vpdIn !== null ? `${vpdIn} kPa` : "--",
-      pill: lab.rh !== null ? `${lab.rh}% RH` : "No reading",
-      pillTone: vpdIn === null ? "nodata" : "good",
-      nodata: vpdIn === null,
-      tip: "vpd_in",
-    },
-    {
-      icon: "cloud",
-      label: "Outside now",
-      value: weather ? `${weather.current.temp.toFixed(1)}°C` : "--",
-      pill: weather ? `DP ${weather.current.dewPoint}°` : "No feed",
-      pillTone: weather ? "good" : "nodata",
-      nodata: !weather,
-      tip: "temp_out",
-    },
-    {
-      icon: "eco",
-      label: "Soil moisture",
-      value: lab.soilMoisture !== null ? `${lab.soilMoisture}%` : "--",
-      pill: todayDay ? `ET₀ ${todayDay.et0} mm` : "No reading",
-      pillTone: lab.soilMoisture === null ? "nodata" : "good",
-      nodata: lab.soilMoisture === null,
-      tip: "soil_moisture",
-    },
-  ];
+      {
+        icon: "thermostat",
+        label: "Indoor air",
+        value: lab.airTemp !== null ? `${lab.airTemp}°C` : "--",
+        pill: `Target ${lab.optimalMinC}–${lab.optimalMaxC}°`,
+        pillTone: lab.airTemp === null ? "nodata" : "good",
+        nodata: lab.airTemp === null,
+        tip: "air_temp_in",
+      },
+      {
+        icon: "water_drop",
+        label: "Inside VPD · RH",
+        value: vpdIn !== null ? `${vpdIn} kPa` : "--",
+        pill: lab.rh !== null ? `${lab.rh}% RH` : "No reading",
+        pillTone: vpdIn === null ? "nodata" : "good",
+        nodata: vpdIn === null,
+        tip: "vpd_in",
+      },
+      {
+        icon: "cloud",
+        label: "Outside now",
+        value: weather ? `${weather.current.temp.toFixed(1)}°C` : "--",
+        pill: weather ? `DP ${weather.current.dewPoint}°` : "No feed",
+        pillTone: weather ? "good" : "nodata",
+        nodata: !weather,
+        tip: "temp_out",
+      },
+      {
+        icon: "eco",
+        label: "Soil moisture",
+        value: lab.soilMoisture !== null ? `${lab.soilMoisture}%` : "--",
+        pill: todayDay ? `ET₀ ${todayDay.et0} mm` : "No reading",
+        pillTone: lab.soilMoisture === null ? "nodata" : "good",
+        nodata: lab.soilMoisture === null,
+        tip: "soil_moisture",
+      },
+    ];
 
   const funnelStages = [
     {
@@ -370,63 +368,113 @@ function LabReportPanel({
     lab.fungalRisk !== null ? lab.fungalRisk : (todayDay?.diseaseScore ?? null);
   const semiSegments = todayDay
     ? [
-        { color: "#84cc16", weight: Math.max(20, 40) },
-        { color: "#3b82f6", weight: Math.max(15, 30) },
-        { color: "#a855f7", weight: Math.max(15, 20) },
-        { color: "#ec4899", weight: Math.max(10, 10) },
-      ]
+      { color: "#84cc16", weight: Math.max(20, 40) },
+      { color: "#3b82f6", weight: Math.max(15, 30) },
+      { color: "#a855f7", weight: Math.max(15, 20) },
+      { color: "#ec4899", weight: Math.max(10, 10) },
+    ]
     : [
-        { color: "#dce2dc", weight: 40 },
-        { color: "#dce2dc", weight: 30 },
-        { color: "#dce2dc", weight: 30 },
-      ];
+      { color: "#dce2dc", weight: 40 },
+      { color: "#dce2dc", weight: 30 },
+      { color: "#dce2dc", weight: 30 },
+    ];
+
+  const uptimeLabel =
+    lab.uptimeSeconds === null
+      ? "--"
+      : lab.uptimeSeconds >= 3600
+        ? `${(lab.uptimeSeconds / 3600).toFixed(1)} h`
+        : `${Math.max(1, Math.round(lab.uptimeSeconds / 60))} min`;
+
+  const rssiScore =
+    lab.wifiRssi === null
+      ? 0
+      : Math.max(12, Math.min(96, Math.round((lab.wifiRssi + 100) * 1.6)));
 
   const rankedRows =
     rankTab === "insights"
       ? [
-          {
-            icon: "air",
-            label: "Vent window",
-            val: ventOk === null ? (weather ? "Needs in" : "--") : ventOk ? "Open OK" : "Hold",
-            pct: ventOk ? 82 : weather ? 48 : 0,
-            tip: "vent_window" as const,
-          },
-          {
-            icon: "wb_sunny",
-            label: "Lab heat load",
-            val: labHeatLoad,
-            pct: labHeatLoad === "High" ? 86 : labHeatLoad === "Medium" ? 56 : todayDay ? 28 : 0,
-            tip: "heat_load" as const,
-          },
-          {
-            icon: "water_drop",
-            label: "Water demand",
-            val: todayDay ? `${todayDay.waterDemand} (${todayDay.et0}mm)` : "--",
-            pct: todayDay ? Math.min(95, Math.round((todayDay.et0 / 7) * 100)) : 0,
-            tip: "water_demand" as const,
-          },
-          {
-            icon: "thermostat",
-            label: `Cold night (${lab.coldNightC}°)`,
-            val: labColdNight,
-            pct: todayDay ? (todayDay.coldNight ? 80 : 30) : 0,
-            tip: "cold_night" as const,
-          },
-          {
-            icon: "warning",
-            label: "Storm watch",
-            val: weather ? (weather.insights.stormWatch ? "Warn" : "Clear") : "--",
-            pct: weather ? (weather.insights.stormWatch ? 88 : 22) : 0,
-            tip: "storm_watch" as const,
-          },
-        ]
-      : accuracyLeads.map((row, idx) => ({
-          icon: "monitoring",
-          label: `${row.lead} MAE`,
-          val: `${row.modelMae} (vs ${row.baselineMae})`,
-          pct: Math.max(24, 78 - idx * 14),
+        {
+          icon: "air",
+          label: "Vent window",
+          val: ventOk === null ? (weather ? "Needs in" : "--") : ventOk ? "Open OK" : "Hold",
+          pct: ventOk ? 82 : weather ? 48 : 0,
+          tip: "vent_window" as const,
+        },
+        {
+          icon: "wb_sunny",
+          label: "Lab heat load",
+          val: labHeatLoad,
+          pct: labHeatLoad === "High" ? 86 : labHeatLoad === "Medium" ? 56 : todayDay ? 28 : 0,
+          tip: "heat_load" as const,
+        },
+        {
+          icon: "water_drop",
+          label: "Water demand",
+          val: todayDay ? `${todayDay.waterDemand} (${todayDay.et0}mm)` : "--",
+          pct: todayDay ? Math.min(95, Math.round((todayDay.et0 / 7) * 100)) : 0,
+          tip: "water_demand" as const,
+        },
+        {
+          icon: "thermostat",
+          label: `Cold night (${lab.coldNightC}°)`,
+          val: labColdNight,
+          pct: todayDay ? (todayDay.coldNight ? 80 : 30) : 0,
+          tip: "cold_night" as const,
+        },
+        {
+          icon: "warning",
+          label: "Storm watch",
+          val: weather ? (weather.insights.stormWatch ? "Warn" : "Clear") : "--",
+          pct: weather ? (weather.insights.stormWatch ? 88 : 22) : 0,
+          tip: "storm_watch" as const,
+        },
+      ]
+      : [
+        {
+          icon: "wifi",
+          label: "Wi-Fi signal",
+          val: lab.wifiRssi !== null ? `${lab.wifiRssi} dBm` : "--",
+          pct: rssiScore,
+          tip: "connectivity" as const,
+        },
+        {
+          icon: "schedule",
+          label: "Node uptime",
+          val: uptimeLabel,
+          pct: lab.uptimeSeconds !== null ? 72 : 0,
+          tip: "connectivity" as const,
+        },
+        {
+          icon: "check_circle",
+          label: "Config handshake",
+          val: lab.configSynced ? "Synced" : "Pending",
+          pct: lab.configSynced ? 90 : 42,
           tip: "sync" as const,
-        }));
+        },
+        {
+          icon: "toys_fan",
+          label: "Relay outputs",
+          val:
+            [
+              lab.fanActive ? "Fan" : null,
+              lab.humidifierActive ? "Mist" : null,
+              lab.heatingActive ? "Heat" : null,
+            ]
+              .filter(Boolean)
+              .join(" · ") || "Idle",
+          pct:
+            lab.fanActive || lab.humidifierActive || lab.heatingActive ? 78 : 24,
+          tip: "outputs" as const,
+        },
+        {
+          icon: "memory",
+          label: "Firmware · buffer",
+          val: `v${lab.firmwareVersion ?? "--"} · ${lab.bufferedReadings ?? 0}q`,
+          pct: lab.firmwareVersion ? 64 : 0,
+          tip: "connectivity" as const,
+        },
+      ];
 
   return (
     <section className="noma-lab-panel noma-fin-report">
@@ -539,11 +587,11 @@ function LabReportPanel({
               Insights
             </button>
             <button
-              className={rankTab === "mae" ? "noma-fin-tab-active" : ""}
-              onClick={() => setRankTab("mae")}
+              className={rankTab === "device" ? "noma-fin-tab-active" : ""}
+              onClick={() => setRankTab("device")}
               type="button"
             >
-              Forecast MAE
+              Device health
             </button>
             <span className="noma-fin-tab-meta">
               {lab.deviceId}
@@ -659,105 +707,23 @@ function LabReportPanel({
   );
 }
 
-function ScanDetailScrim({
-  scan,
-  onClose,
-  onOpenAll,
-}: {
-  scan: ScanRecord;
-  onClose: () => void;
-  onOpenAll: () => void;
-}) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  return (
-    <div
-      aria-label={`Scan details for ${scan.crop}`}
-      aria-modal="true"
-      className="noma-scan-scrim-layer"
-      role="dialog"
-    >
-      <button
-        aria-label="Close scan preview"
-        className="noma-scan-scrim-backdrop"
-        onClick={onClose}
-        type="button"
-      />
-      <div className="noma-scan-scrim-card">
-        <div className={`noma-scan-scrim-photo noma-scan-art-${scan.id}`}>
-          <span className="noma-scan-thumb-scrim" />
-          <M3eIconButton
-            aria-label="Close"
-            className="noma-scan-scrim-close"
-            onClick={onClose}
-            variant="tonal"
-          >
-            <NomaIcon name="close" />
-          </M3eIconButton>
-          <div className="noma-scan-scrim-photo-meta">
-            <span>
-              {scan.crop} · {scan.date}
-            </span>
-            <h3>
-              {scan.finding} ({scan.confidence})
-            </h3>
-          </div>
-        </div>
-
-        <div className="noma-scan-scrim-body">
-          <div className="noma-scan-scrim-facts">
-            <div>
-              <span>Severity</span>
-              <strong>{scan.severity}</strong>
-            </div>
-            <div>
-              <span>Greenhouse context</span>
-              <strong>{scan.riskContext}</strong>
-            </div>
-          </div>
-
-          <div className="noma-scan-scrim-block">
-            <span>Observed symptoms</span>
-            <p>{scan.symptoms}</p>
-          </div>
-
-          <div className="noma-scan-scrim-block noma-scan-scrim-action-box">
-            <span>Recommended action</span>
-            <p>{scan.action}</p>
-          </div>
-
-          <div className="noma-scan-scrim-foot">
-            <small>Confirm all detections with an agronomist.</small>
-            <M3eButton onClick={onOpenAll} size="small" variant="tonal">
-              All records
-              <NomaIcon name="chevron_right" slot="trailing-icon" />
-            </M3eButton>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function DoctorCameraContent({
+  onScanDetail,
   onScanHistory,
 }: {
+  onScanDetail: (scan: ScanRecord) => void;
   onScanHistory: () => void;
 }) {
+  const { scans, submitting, submitScan } = useScans();
   const [recording, setRecording] = useState(false);
   const [error, setError] = useState("");
   const [preview, setPreview] = useState<{
     name: string;
     type: "image" | "video";
     url: string;
+    blob: Blob;
+    mime: string;
   } | null>(null);
-  const [selectedScan, setSelectedScan] = useState<ScanRecord | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -785,6 +751,8 @@ function DoctorCameraContent({
       name: file.name,
       type: file.type.startsWith("image/") ? "image" : "video",
       url: URL.createObjectURL(file),
+      blob: file,
+      mime: file.type || "image/jpeg",
     });
     event.target.value = "";
   }
@@ -815,13 +783,14 @@ function DoctorCameraContent({
         if (event.data.size > 0) chunksRef.current.push(event.data);
       };
       recorder.onstop = () => {
-        const blob = new Blob(chunksRef.current, {
-          type: recorder.mimeType || "video/webm",
-        });
+        const mime = recorder.mimeType || "video/webm";
+        const blob = new Blob(chunksRef.current, { type: mime });
         setPreview({
           name: "Recorded leaf clip",
           type: "video",
           url: URL.createObjectURL(blob),
+          blob,
+          mime,
         });
         setRecording(false);
         stream.getTracks().forEach((track) => track.stop());
@@ -842,13 +811,18 @@ function DoctorCameraContent({
     recorderRef.current?.stop();
   }
 
+  function analyze() {
+    if (!preview) return;
+    const file = new File([preview.blob], preview.name, { type: preview.mime });
+    void submitScan(file);
+  }
+
   return (
     <div className="noma-doctor-white-body">
       <div className="noma-mobile-capture-bar">
         <button
-          className={`noma-mobile-action-tile ${
-            recording ? "noma-mobile-action-live" : ""
-          }`}
+          className={`noma-mobile-action-tile ${recording ? "noma-mobile-action-live" : ""
+            }`}
           onClick={recording ? stopRecording : startRecording}
           type="button"
         >
@@ -907,7 +881,7 @@ function DoctorCameraContent({
         <div className="noma-live-cam-box">
           <div className="noma-media-selected-head">
             <strong>{preview.name}</strong>
-            <span className="noma-camera-ready-tag">Ready for /api/scan</span>
+            <span className="noma-camera-ready-tag">Ready to analyze</span>
           </div>
           {preview.type === "image" ? (
             <div
@@ -919,6 +893,27 @@ function DoctorCameraContent({
           ) : (
             <video className="noma-media-preview" controls src={preview.url} />
           )}
+          <div className="noma-analyze-row">
+            <M3eButton disabled={submitting} onClick={analyze} variant="filled">
+              {submitting ? (
+                <M3eLoadingIndicator
+                  aria-label="Analyzing"
+                  className="noma-inline-loader"
+                  slot="icon"
+                />
+              ) : (
+                <NomaIcon name="send" slot="icon" />
+              )}
+              {submitting ? "Analyzing…" : "Analyze leaf"}
+            </M3eButton>
+            <M3eButton
+              disabled={submitting}
+              onClick={() => setPreview(null)}
+              variant="text"
+            >
+              Discard
+            </M3eButton>
+          </div>
         </div>
       ) : null}
 
@@ -939,70 +934,107 @@ function DoctorCameraContent({
         </div>
 
         <div className="noma-scan-history">
-          {scanHistory.map((scan) => (
-            <article
-              className="noma-scan-thumb-card"
-              key={scan.id}
-              onClick={() => setSelectedScan(scan)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  setSelectedScan(scan);
-                }
-              }}
-              role="button"
-              tabIndex={0}
-            >
-              <div className={`noma-scan-thumb-media noma-scan-art-${scan.id}`}>
-                <svg
-                  aria-hidden="true"
-                  className="noma-scan-leaf-svg"
-                  viewBox="0 0 160 220"
+          {scans.map((scan) => {
+            const isProcessing = scan.status === "processing";
+            const isError = scan.status === "error";
+            return (
+              <article
+                className={`noma-scan-thumb-card ${
+                  isProcessing ? "noma-scan-thumb-processing" : ""
+                } ${isError ? "noma-scan-thumb-error" : ""}`}
+                key={scan.id}
+                onClick={() => {
+                  if (!isProcessing) onScanDetail(scan);
+                }}
+                onKeyDown={(event) => {
+                  if (isProcessing) return;
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    onScanDetail(scan);
+                  }
+                }}
+                role={isProcessing ? undefined : "button"}
+                tabIndex={isProcessing ? -1 : 0}
+              >
+                <div
+                  className={
+                    scan.thumbUrl
+                      ? "noma-scan-thumb-media noma-scan-thumb-photo"
+                      : `noma-scan-thumb-media noma-scan-art-${scan.id}`
+                  }
+                  style={
+                    scan.thumbUrl
+                      ? {
+                          backgroundImage: `url(${scan.thumbUrl})`,
+                          backgroundSize: "cover",
+                          backgroundPosition: "center",
+                        }
+                      : undefined
+                  }
                 >
-                  <path
-                    d="M80 28 C126 52, 134 118, 82 178 C32 118, 36 56, 80 28 Z"
-                    fill="rgba(255,255,255,0.22)"
-                  />
-                  <path
-                    d="M80 44 L80 176 M80 86 L108 72 M80 118 L52 104 M80 136 L106 122"
-                    stroke="rgba(255,255,255,0.34)"
-                    strokeLinecap="round"
-                    strokeWidth="2.5"
-                  />
-                </svg>
-                <span className="noma-scan-thumb-scrim" />
-                <span className="noma-scan-thumb-info-pill">
-                  <NomaIcon name="info" />
-                </span>
-                <div className="noma-scan-thumb-overlay">
-                  <strong>{scan.crop}</strong>
-                  <span>{scan.date}</span>
+                  {scan.thumbUrl ? null : (
+                    <svg
+                      aria-hidden="true"
+                      className="noma-scan-leaf-svg"
+                      viewBox="0 0 160 220"
+                    >
+                      <path
+                        d="M80 28 C126 52, 134 118, 82 178 C32 118, 36 56, 80 28 Z"
+                        fill="rgba(255,255,255,0.22)"
+                      />
+                      <path
+                        d="M80 44 L80 176 M80 86 L108 72 M80 118 L52 104 M80 136 L106 122"
+                        stroke="rgba(255,255,255,0.34)"
+                        strokeLinecap="round"
+                        strokeWidth="2.5"
+                      />
+                    </svg>
+                  )}
+                  <span className="noma-scan-thumb-scrim" />
+                  {isProcessing ? (
+                    <span className="noma-scan-processing-pill">
+                      <M3eLoadingIndicator
+                        aria-label="Processing scan"
+                        className="noma-inline-loader"
+                      />
+                      <span>Processing…</span>
+                    </span>
+                  ) : (
+                    <span className="noma-scan-thumb-info-pill">
+                      <NomaIcon name={isError ? "error" : "info"} />
+                    </span>
+                  )}
+                  <div className="noma-scan-thumb-overlay">
+                    <strong>{scan.crop}</strong>
+                    <span>{isProcessing ? "Scoring leaf…" : scan.date}</span>
+                  </div>
                 </div>
-              </div>
-              <div className="noma-scan-thumb-meta">
-                <strong>{scan.finding}</strong>
-                <span>{scan.confidence}</span>
-              </div>
-            </article>
-          ))}
+                <div className="noma-scan-thumb-meta">
+                  <strong>
+                    {isProcessing
+                      ? "Analyzing"
+                      : isError
+                        ? "Scan failed"
+                        : scan.finding}
+                  </strong>
+                  <span>{isProcessing ? "…" : scan.confidence}</span>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
-
-      {selectedScan ? (
-        <ScanDetailScrim
-          onClose={() => setSelectedScan(null)}
-          onOpenAll={() => {
-            setSelectedScan(null);
-            onScanHistory();
-          }}
-          scan={selectedScan}
-        />
-      ) : null}
     </div>
   );
 }
 
-function LabDoctorPanel({ onScanHistory }: { onScanHistory: () => void }) {
+function LabDoctorPanel({
+  onScanDetail,
+  onScanHistory,
+}: {
+  onScanDetail: (scan: ScanRecord) => void;
+  onScanHistory: () => void;
+}) {
   const [source, setSource] = useState<"camera" | "drone">("camera");
 
   return (
@@ -1011,9 +1043,8 @@ function LabDoctorPanel({ onScanHistory }: { onScanHistory: () => void }) {
         {/* Big top source choice tabs whose selected card merges seamlessly into the white stage below */}
         <div className="noma-source-grid">
           <button
-            className={`noma-source-card noma-source-card-camera ${
-              source === "camera" ? "noma-source-tab-active" : ""
-            }`}
+            className={`noma-source-card noma-source-card-camera ${source === "camera" ? "noma-source-tab-active" : ""
+              }`}
             onClick={() => setSource("camera")}
             type="button"
           >
@@ -1031,9 +1062,8 @@ function LabDoctorPanel({ onScanHistory }: { onScanHistory: () => void }) {
           </button>
 
           <button
-            className={`noma-source-card noma-source-card-drone ${
-              source === "drone" ? "noma-source-tab-active" : ""
-            }`}
+            className={`noma-source-card noma-source-card-drone ${source === "drone" ? "noma-source-tab-active" : ""
+              }`}
             onClick={() => setSource("drone")}
             type="button"
           >
@@ -1047,12 +1077,14 @@ function LabDoctorPanel({ onScanHistory }: { onScanHistory: () => void }) {
         </div>
 
         <div
-          className={`noma-doctor-connected-stage ${
-            source === "camera" ? "noma-stage-from-left" : "noma-stage-from-right"
-          }`}
+          className={`noma-doctor-connected-stage ${source === "camera" ? "noma-stage-from-left" : "noma-stage-from-right"
+            }`}
         >
           {source === "camera" ? (
-            <DoctorCameraContent onScanHistory={onScanHistory} />
+            <DoctorCameraContent
+              onScanDetail={onScanDetail}
+              onScanHistory={onScanHistory}
+            />
           ) : (
             <div className="noma-drone-panel">
               <NomaIcon name="flight" />
@@ -1088,6 +1120,7 @@ export function LabsSection({
   onModule,
   onOpenLog,
   onReconnectSuccess,
+  onScanDetail,
   onScanHistory,
   onToggleLabAuto,
   onToggleModuleEnabled,
@@ -1104,6 +1137,7 @@ export function LabsSection({
   onModule: (lab: Lab, module: LabModule, focus: "info" | "settings") => void;
   onOpenLog: (lab: Lab) => void;
   onReconnectSuccess: (labId: string, moduleId: string) => void;
+  onScanDetail: (scan: ScanRecord) => void;
   onScanHistory: () => void;
   onToggleLabAuto: (lab: Lab, enabled: boolean) => void;
   onToggleModuleEnabled: (
@@ -1119,6 +1153,7 @@ export function LabsSection({
   const tabsRef = useRef<HTMLDivElement>(null);
   const [compact, setCompact] = useState(false);
   const [feedTab, setFeedTab] = useState<"report" | "notifications" | null>(null);
+  const scanCount = useScans().scans.length;
 
   const hasIndoorData = selectedLab.airTemp !== null && selectedLab.rh !== null;
   const vpdInside = hasIndoorData
@@ -1130,17 +1165,17 @@ export function LabsSection({
   const combinedNotifications =
     hasStormAlert && weather
       ? [
-          {
-            id: "storm-watch-alert",
-            level: "warning" as const,
-            title: "Storm or high gusts in next 48h",
-            detail: weather.insights.stormDetail,
-            source: "Weather guard",
-            lab: selectedLab.name,
-            time: "Forecast",
-          },
-          ...selectedLab.notifications,
-        ]
+        {
+          id: "storm-watch-alert",
+          level: "warning" as const,
+          title: "Storm or high gusts in next 48h",
+          detail: weather.insights.stormDetail,
+          source: "Weather guard",
+          lab: selectedLab.name,
+          time: "Forecast",
+        },
+        ...selectedLab.notifications,
+      ]
       : selectedLab.notifications;
   const visibleFeed =
     feedTab === "report"
@@ -1189,9 +1224,8 @@ export function LabsSection({
           const active = lab.id === selectedLab.id;
           return (
             <button
-              className={`noma-lab-tab ${
-                active ? `noma-lab-tab-active noma-lab-tab-${lab.mode}` : ""
-              }`}
+              className={`noma-lab-tab ${active ? `noma-lab-tab-active noma-lab-tab-${lab.mode}` : ""
+                }`}
               key={lab.id}
               onClick={() => setSelectedLabId(lab.id)}
               type="button"
@@ -1227,9 +1261,8 @@ export function LabsSection({
         </div>
 
         <div
-          className={`noma-lab-summary-line ${
-            !hasIndoorData ? "noma-card-nodata" : ""
-          }`}
+          className={`noma-lab-summary-line ${!hasIndoorData ? "noma-card-nodata" : ""
+            }`}
         >
           <span>{selectedLab.note}</span>
           <div className="noma-lab-mini-stats">
@@ -1285,16 +1318,14 @@ export function LabsSection({
 
         <section
           aria-label="Sensor control & live hardware modules"
-          className={`noma-advisory-unit ${
-            feedTab ? "noma-advisory-expanded" : ""
-          } ${isLabActive ? "noma-advisory-is-active" : ""}`}
+          className={`noma-advisory-unit ${feedTab ? "noma-advisory-expanded" : ""
+            } ${isLabActive ? "noma-advisory-is-active" : ""}`}
         >
           <div className="noma-advisory-carousel">
             <div className="noma-advisory-sticky-card">
               <M3eShape
-                className={`noma-advisory-blob ${
-                  isLabActive ? "noma-advisory-blob-live" : ""
-                }`}
+                className={`noma-advisory-blob ${isLabActive ? "noma-advisory-blob-live" : ""
+                  }`}
                 name={stickyShape}
               >
                 <NomaIcon
@@ -1380,9 +1411,8 @@ export function LabsSection({
 
           <div className="noma-advisory-split">
             <button
-              className={`noma-conjoined-btn noma-conjoined-left ${
-                feedTab === "report" ? "noma-conjoined-active" : ""
-              }`}
+              className={`noma-conjoined-btn noma-conjoined-left ${feedTab === "report" ? "noma-conjoined-active" : ""
+                }`}
               onClick={() =>
                 setFeedTab((cur) => (cur === "report" ? null : "report"))
               }
@@ -1404,9 +1434,8 @@ export function LabsSection({
             </button>
 
             <button
-              className={`noma-conjoined-btn noma-conjoined-right ${
-                feedTab === "notifications" ? "noma-conjoined-active" : ""
-              } ${hasStormAlert ? "noma-conjoined-alert-tone" : ""}`}
+              className={`noma-conjoined-btn noma-conjoined-right ${feedTab === "notifications" ? "noma-conjoined-active" : ""
+                } ${hasStormAlert ? "noma-conjoined-alert-tone" : ""}`}
               onClick={() =>
                 setFeedTab((cur) =>
                   cur === "notifications" ? null : "notifications",
@@ -1503,10 +1532,13 @@ export function LabsSection({
             <div className="noma-accordion-header" slot="header">
               <NomaIcon name="photo_camera" />
               <span>Doctor</span>
-              <small>{scanHistory.length} leaf scans · camera ready</small>
+              <small>{scanCount} leaf scans · camera ready</small>
             </div>
             {labView === "doctor" ? (
-              <LabDoctorPanel onScanHistory={onScanHistory} />
+              <LabDoctorPanel
+                onScanDetail={onScanDetail}
+                onScanHistory={onScanHistory}
+              />
             ) : null}
           </M3eExpansionPanel>
         </M3eAccordion>

@@ -179,10 +179,7 @@ function TodayHourlyGraph({
   );
 
   return (
-    <div
-      className="noma-today-graph"
-      onClick={(event) => event.stopPropagation()}
-    >
+    <div className="noma-today-graph">
       <div className="noma-today-graph-canvas">
         <svg
           aria-label={`Today's hourly temperature curve from ${hourly[0].label} to ${hourly[lastIndex].label}, low ${Math.round(minTemp)} degrees, high ${Math.round(maxTemp)} degrees`}

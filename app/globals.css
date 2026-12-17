@@ -162,6 +162,38 @@ m3e-shape > .noma-weather-img {
   padding: 28px 30px 124px;
 }
 
+/* Full-screen NOMA blob loading state */
+.noma-loading-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.noma-loading-blob {
+  --m3e-shape-size: 96px;
+  --m3e-shape-container-color: #1f7a33;
+  --m3e-shape-transition: clip-path 650ms cubic-bezier(0.27, 1.06, 0.18, 1),
+    background-color 260ms ease;
+  color: #ffffff;
+  animation: noma-blob-breathe 1.6s ease-in-out infinite alternate;
+}
+
+.noma-loading-blob m3e-icon {
+  --m3e-icon-size: 42px;
+}
+
+.noma-loading-wordmark {
+  color: #10331c;
+  font-size: clamp(40px, 8vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  animation: noma-blur-in 240ms ease;
+}
+
 /* Luminous white-on-green Hero Surface (flat tonal layers, zero lazy shadows) */
 .noma-hero {
   border-radius: 30px;
@@ -189,7 +221,7 @@ m3e-shape > .noma-weather-img {
 .noma-greeting-date {
   margin: 8px 0 0;
   color: #4f6b58;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -237,7 +269,7 @@ m3e-shape > .noma-weather-img {
   border: 0;
   border-radius: 28px 18px 28px 18px;
   background: linear-gradient(145deg, #dbf4d0 0%, #e2f2e7 100%);
-  padding: 14px 16px 13px;
+  padding: 12px 14px;
   text-align: left;
   cursor: pointer;
   transition:
@@ -304,7 +336,7 @@ m3e-shape > .noma-weather-img {
 .noma-weather-today-main > div > strong {
   display: block;
   color: #10331c;
-  font-size: 44px;
+  font-size: 40px;
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 0.9;
@@ -314,7 +346,7 @@ m3e-shape > .noma-weather-img {
   display: block;
   margin-top: 6px;
   color: #173e25;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -322,11 +354,11 @@ m3e-shape > .noma-weather-img {
   display: block;
   margin-top: 3px;
   color: #42624f;
-  font-size: 10px;
+  font-size: 9.5px;
 }
 
 .noma-weather-hero-shape {
-  --m3e-shape-size: 68px;
+  --m3e-shape-size: 58px;
   --m3e-shape-container-color: #ffffff;
   flex: 0 0 auto;
   animation: noma-weather-drift 6s ease-in-out infinite alternate;
@@ -348,8 +380,8 @@ m3e-shape > .noma-weather-img {
 }
 
 .noma-weather-img-hero {
-  width: 46px;
-  height: 46px;
+  width: 38px;
+  height: 38px;
 }
 
 .noma-weather-img-mini {
@@ -374,13 +406,13 @@ m3e-shape > .noma-weather-img {
 
 .noma-today-graph-canvas {
   position: relative;
-  height: 76px;
+  height: 68px;
 }
 
 .noma-today-graph-svg {
   display: block;
   width: 100%;
-  height: 76px;
+  height: 68px;
   overflow: visible;
 }
 
@@ -477,8 +509,8 @@ m3e-shape > .noma-weather-img {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 8px;
-  margin-top: 7px;
+  gap: 4px 7px;
+  margin-top: 6px;
   color: #2f4d39;
 }
 
@@ -487,7 +519,7 @@ m3e-shape > .noma-weather-img {
   min-width: 0;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
@@ -507,14 +539,14 @@ m3e-shape > .noma-weather-img {
 
 .noma-weather-stat strong {
   color: #10331c;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .noma-weather-stat-sep {
   width: 1px;
-  height: 13px;
+  height: 12px;
   flex: 0 0 auto;
   background: rgba(16, 51, 28, 0.22);
 }
@@ -559,7 +591,7 @@ m3e-shape > .noma-weather-img {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
 }
 
 .noma-weather-mini {
@@ -568,10 +600,10 @@ m3e-shape > .noma-weather-img {
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 4px;
+  gap: 1px;
   border: 0;
   border-radius: 18px 14px 18px 14px;
-  padding: 9px 10px;
+  padding: 7px 8px;
   color: inherit;
   text-align: left;
   transition:
@@ -598,21 +630,24 @@ m3e-shape > .noma-weather-img {
 
 .noma-weather-mini-top span {
   color: #173b24;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
 }
 
 .noma-weather-mini-top small {
   color: #42624f;
-  font-size: 9.5px;
+  font-size: 9px;
 }
 
-.noma-weather-mini-icon-well {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  background: transparent;
+.noma-weather-mini-shape {
+  --m3e-shape-size: 28px;
+  --m3e-shape-container-color: #ffffff;
+  flex: 0 0 auto;
+  transition: transform 320ms cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+.noma-weather-mini:hover .noma-weather-mini-shape {
+  transform: rotate(-7deg) scale(1.08);
 }
 
 .noma-weather-mini-foot {
@@ -626,22 +661,22 @@ m3e-shape > .noma-weather-img {
 .noma-weather-mini-foot strong,
 .noma-weather-mini > strong {
   color: #10331c;
-  font-size: 16px;
+  font-size: 14px;
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
 }
 
 .noma-weather-mini-foot strong small,
 .noma-weather-mini > strong small {
-  margin-left: 4px;
+  margin-left: 3px;
   color: #43614e;
-  font-size: 11px;
+  font-size: 9.5px;
   font-weight: 500;
 }
 
 .noma-weather-mini-foot > small {
   color: #3f5d4b;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
 }
 
@@ -1083,7 +1118,7 @@ m3e-shape > .noma-weather-img {
 
 .noma-log-title strong {
   color: #10331c;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .noma-log-copy p {
@@ -1129,7 +1164,7 @@ m3e-shape > .noma-weather-img {
 .noma-labs-workspace-head p {
   margin: 4px 0 0;
   color: #345c3e;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -1161,7 +1196,7 @@ m3e-shape > .noma-weather-img {
   background: rgba(255, 255, 255, 0.45);
   padding: 12px 20px;
   color: #385c42;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   transition: background-color 180ms ease, color 180ms ease;
 }
@@ -1226,7 +1261,7 @@ m3e-shape > .noma-weather-img {
   background: #f1f8ef;
   padding: 14px 16px;
   color: #3d5b47;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .noma-lab-detail-advisory .noma-lab-summary-line {
@@ -1692,7 +1727,7 @@ m3e-shape > .noma-weather-img {
 .noma-brief-ready-copy {
   margin: 12px 0 0;
   color: #10331c;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -1720,7 +1755,7 @@ m3e-shape > .noma-weather-img {
   display: block;
   margin-top: 3px;
   color: #10331c;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .noma-brief-driver-pills {
@@ -1790,7 +1825,7 @@ m3e-shape > .noma-weather-img {
 .noma-report-card h3 {
   margin: 0 0 8px;
   color: #10331c;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -2246,6 +2281,13 @@ m3e-shape > .noma-weather-img {
   color: #1f7a33;
 }
 
+.noma-analyze-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
 .noma-drone-panel {
   display: flex;
   align-items: center;
@@ -2263,7 +2305,7 @@ m3e-shape > .noma-weather-img {
 .noma-drone-panel strong {
   display: block;
   color: #10331c;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .noma-drone-panel p {
@@ -2498,6 +2540,101 @@ m3e-shape > .noma-weather-img {
   --m3e-icon-size: 16px;
 }
 
+.noma-scan-thumb-photo {
+  background-color: #0f331c;
+}
+
+.noma-scan-thumb-processing {
+  cursor: default;
+}
+
+.noma-scan-thumb-processing .noma-scan-thumb-media::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.28) 48%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0.28) 52%,
+    transparent 70%
+  );
+  background-size: 260% 100%;
+  animation: noma-scan-sweep 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.noma-scan-processing-pill {
+  position: absolute;
+  z-index: 2;
+  right: 8px;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 4px 10px 4px 8px;
+  color: #10331c;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.noma-scan-processing-pill .noma-inline-loader {
+  --m3e-loading-indicator-container-size: 16px;
+  --m3e-loading-indicator-active-indicator-size: 10px;
+}
+
+@keyframes noma-scan-sweep {
+  0% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -130% 0;
+  }
+}
+
+.noma-scan-detail-hero {
+  position: relative;
+  display: flex;
+  height: 200px;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 16px;
+  background-color: #0f331c;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.noma-scan-detail-hero-meta {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+}
+
+.noma-scan-detail-hero-meta span {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.noma-scan-detail-hero-meta h3 {
+  margin: 3px 0 0;
+  font-size: 20px;
+}
+
+.noma-scan-detail-hero + .noma-scan-scrim-facts,
+.noma-scan-scrim-facts + .noma-scan-scrim-block,
+.noma-scan-scrim-block + .noma-scan-scrim-block,
+.noma-scan-scrim-block + .noma-drawer-note {
+  margin-top: 12px;
+}
+
 .noma-scan-thumb-meta {
   display: flex;
   align-items: center;
@@ -2606,7 +2743,7 @@ m3e-shape > .noma-weather-img {
   display: block;
   margin-top: 3px;
   color: #10331c;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .noma-scan-scrim-block {
@@ -2622,7 +2759,7 @@ m3e-shape > .noma-weather-img {
 .noma-scan-scrim-block p {
   margin: 4px 0 0;
   color: #10331c;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -2769,7 +2906,7 @@ m3e-shape > .noma-weather-img {
 
 .noma-ask-question {
   color: #10331c;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -2787,7 +2924,7 @@ m3e-shape > .noma-weather-img {
   background: #eff9ed;
   padding: 14px;
   color: #1b6f2d;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -2805,7 +2942,7 @@ m3e-shape > .noma-weather-img {
   background: #d7f5d0;
   padding: 13px 15px;
   color: #0e3b17;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -3004,7 +3141,7 @@ m3e-shape > .noma-weather-img {
 .noma-drawer-subtitle {
   margin: 4px 0 0;
   color: #4b6553;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .noma-drawer-body {
@@ -3368,7 +3505,7 @@ m3e-slider[orientation="vertical"] {
 
 .noma-scan-card strong {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .noma-scan-card span {
@@ -3376,6 +3513,24 @@ m3e-slider[orientation="vertical"] {
   margin-top: 2px;
   color: #4b6553;
   font-size: 11px;
+}
+
+.noma-scan-card-processing {
+  background: #f1f9ee;
+}
+
+.noma-scan-drawer-progress {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.noma-scan-thumb-shape.noma-scan-thumb-photo {
+  --m3e-shape-size: 42px;
+  display: block;
+  border-radius: 14px;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
 }
 
 .noma-empty-state {
@@ -3400,7 +3555,7 @@ m3e-slider[orientation="vertical"] {
 .noma-empty-state p {
   margin: 0;
   color: #4b6553;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .noma-form-grid {
@@ -3522,7 +3677,7 @@ m3e-slider[orientation="vertical"] {
 
 .noma-infotip-detail {
   color: #2f4d39;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -3635,7 +3790,7 @@ m3e-slider[orientation="vertical"] {
   display: block;
   margin-top: 2px;
   color: #10331c;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .noma-weather-strip-head {
@@ -3720,7 +3875,7 @@ m3e-slider[orientation="vertical"] {
 }
 
 .noma-strip-day-card strong {
-  font-size: 13px;
+  font-size: 12px;
   color: #10331c;
 }
 
@@ -3863,7 +4018,7 @@ m3e-slider[orientation="vertical"] {
   display: block;
   margin-top: 2px;
   color: #10331c;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .noma-rechart-wrap {
@@ -4243,7 +4398,7 @@ m3e-slider[orientation="vertical"] {
   display: block;
   margin-top: 2px;
   color: #102a17;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 /* Weather Sidepanel: calm summary, strip, chart, and rules */
@@ -4507,56 +4662,72 @@ m3e-slider[orientation="vertical"] {
   }
 
   .noma-weather-today {
-    padding: 14px;
+    padding: 12px;
   }
 
   .noma-weather-today-main > div > strong {
-    font-size: 46px;
+    font-size: 36px;
   }
 
   .noma-weather-hero-shape {
-    --m3e-shape-size: 72px;
+    --m3e-shape-size: 52px;
   }
 
   .noma-weather-img-hero {
-    width: 48px;
-    height: 48px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .noma-weather-cta {
+    --m3e-button-container-height: 30px;
   }
 
   .noma-weather-layout {
     gap: 8px;
   }
 
+  .noma-today-graph-canvas,
+  .noma-today-graph-svg {
+    height: 60px;
+  }
+
   .noma-week-grid {
-    display: flex;
+    grid-template-rows: repeat(2, minmax(62px, auto));
     gap: 6px;
-    overflow-x: auto;
-    padding: 2px 2px 6px;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 6px,
-      #000 calc(100% - 6px),
-      transparent
-    );
+    overflow: visible;
+    padding: 0;
+    mask-image: none;
   }
 
   .noma-weather-mini {
-    flex: 0 0 88px;
-    width: 88px;
-    scroll-snap-align: start;
+    min-height: 62px;
+    padding: 5px 6px;
+    border-radius: 14px 10px 14px 10px;
   }
 
-  .noma-weather-mini-icon-well {
-    width: 34px;
-    height: 34px;
+  .noma-weather-mini:nth-child(2n) {
+    border-radius: 10px 14px 10px 14px;
+  }
+
+  .noma-weather-mini-shape {
+    --m3e-shape-size: 24px;
   }
 
   .noma-weather-img-mini {
-    width: 28px;
-    height: 28px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .noma-weather-stat-line {
+    gap: 3px 6px;
+  }
+
+  .noma-weather-stat {
+    font-size: 9.5px;
+  }
+
+  .noma-weather-stat strong {
+    font-size: 10.5px;
   }
 
   .noma-weather-now-panel {

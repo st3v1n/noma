@@ -116,6 +116,8 @@ export type Lab = {
   modules: LabModule[];
 };
 
+export type ScanStatus = "processing" | "done" | "error";
+
 export type ScanRecord = {
   id: string;
   crop: string;
@@ -126,4 +128,7 @@ export type ScanRecord = {
   symptoms: string;
   action: string;
   riskContext: string;
+  status?: ScanStatus;
+  thumbUrl?: string;
+  source?: "camera" | "library";
 };

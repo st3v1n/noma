@@ -299,6 +299,7 @@ function buildLabLogsAndAlerts(params: {
   humidityControlEnabled: boolean;
   appliedTemp: number | null;
   appliedHumidity: number | null;
+  configSynced: boolean;
   fanActive: boolean | null;
   humidifierActive: boolean | null;
   heatingActive: boolean | null;
@@ -331,15 +332,11 @@ function buildLabLogsAndAlerts(params: {
     });
   }
 
-  if (
-    params.appliedTemp !== null &&
-    (params.appliedTemp !== params.desiredTemp ||
-      params.appliedHumidity !== params.desiredHumidity)
-  ) {
+  if (!params.configSynced && params.appliedTemp !== null && params.appliedHumidity !== null) {
     notifications.push({
       id: `${params.deviceId}-sync-pending`,
       title: "Config sync pending ESP32 poll",
-      detail: `Desired ${params.desiredTemp}°C / ${params.desiredHumidity}% vs applied ${params.appliedTemp}°C / ${params.appliedHumidity}%.`,
+      detail: `Desired ${params.desiredTemp}°C / ${params.desiredHumidity}% (loops: T ${params.tempControlEnabled ? "ON" : "OFF"}, RH ${params.humidityControlEnabled ? "ON" : "OFF"}) vs applied ${params.appliedTemp}°C / ${params.appliedHumidity}%.`,
       time: "Now",
       level: "info",
       source: "device_configurations",
@@ -470,11 +467,21 @@ function toLab(
 
   const appliedTemp = state?.applied_desired_temperature ?? null;
   const appliedHumidity = state?.applied_desired_humidity ?? null;
+  const tempModeSynced =
+    state?.temperature_control_active === undefined ||
+    state.temperature_control_active === null ||
+    state.temperature_control_active === tempControlEnabled;
+  const humidityModeSynced =
+    state?.humidity_control_active === undefined ||
+    state.humidity_control_active === null ||
+    state.humidity_control_active === humidityControlEnabled;
   const configSynced =
     appliedTemp !== null &&
     appliedHumidity !== null &&
     appliedTemp === desiredTemp &&
-    appliedHumidity === desiredHumidity;
+    appliedHumidity === desiredHumidity &&
+    tempModeSynced &&
+    humidityModeSynced;
 
   const dew =
     airTemp !== null && rh !== null ? computeInsideDewPoint(airTemp, rh) : null;
@@ -552,6 +559,22 @@ function toLab(
       heatingActive: r.heating_indicator_active,
     }));
 
+  if (state?.recorded_at) {
+    const lastReadingTime = sensorSeries[sensorSeries.length - 1]?.time ?? "";
+    if (!lastReadingTime || state.recorded_at > lastReadingTime) {
+      sensorSeries.push({
+        time: state.recorded_at,
+        label: formatLagosTime(state.recorded_at),
+        airTemp: state.air_temperature !== null ? round1(state.air_temperature) : null,
+        airHumidity: state.air_humidity !== null ? round1(state.air_humidity) : null,
+        soilMoisture: state.soil_moisture !== null ? round1(state.soil_moisture) : null,
+        fanActive: state.fan_active,
+        humidifierActive: state.humidifier_active,
+        heatingActive: state.heating_indicator_active,
+      });
+    }
+  }
+
   const { logs, notifications } = buildLabLogsAndAlerts({
     labName: greenhouse.name,
     deviceId,
@@ -566,6 +589,7 @@ function toLab(
     humidityControlEnabled,
     appliedTemp,
     appliedHumidity,
+    configSynced,
     fanActive: state?.fan_active ?? null,
     humidifierActive: state?.humidifier_active ?? null,
     heatingActive: state?.heating_indicator_active ?? null,
@@ -574,10 +598,10 @@ function toLab(
 
   const modules: LabModule[] = primary
     ? [
-        buildTemperatureModule({ device: primary, config, state, readings, online }),
-        buildHumidityModule({ device: primary, config, state, readings, online }),
-        buildSoilModule({ device: primary, state, readings, online }),
-      ]
+      buildTemperatureModule({ device: primary, config, state, readings, online }),
+      buildHumidityModule({ device: primary, config, state, readings, online }),
+      buildSoilModule({ device: primary, state, readings, online }),
+    ]
     : [];
 
   const connectionStatus = status?.connection_status ?? "never_connected";

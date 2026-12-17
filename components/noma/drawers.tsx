@@ -7,6 +7,7 @@ import {
   M3eButton,
   M3eFormField,
   M3eIconButton,
+  M3eLinearProgressIndicator,
   M3eLoadingIndicator,
   M3eOption,
   M3eSelect,
@@ -18,8 +19,14 @@ import {
 } from "@/components/noma/m3e";
 import { Drawer } from "@/components/noma/ui";
 import { WeatherDrawerContent } from "@/components/noma/weather-section";
-import { scanHistory } from "@/lib/noma-mock";
-import type { Lab, LabLogEntry, LabModule, ModuleStatus } from "@/types/lab";
+import { useScans } from "@/components/noma/scan-store";
+import type {
+  Lab,
+  LabLogEntry,
+  LabModule,
+  ModuleStatus,
+  ScanRecord,
+} from "@/types/lab";
 import type { WeatherBundle } from "@/lib/weather";
 
 export type DrawerState =
@@ -28,6 +35,7 @@ export type DrawerState =
   | { kind: "add-lab" }
   | { kind: "add-module"; lab: Lab }
   | { kind: "scan-history" }
+  | { kind: "scan-detail"; scan: ScanRecord }
   | { kind: "weather"; initialDate?: string }
   | null;
 
@@ -343,32 +351,130 @@ function LogDrawerContent({ lab }: { lab: Lab }) {
 }
 
 function ScanHistoryDrawerContent() {
+  const { scans } = useScans();
   return (
     <div className="noma-drawer-content">
       <div className="noma-scan-history noma-scan-history-drawer">
-        {scanHistory.map((scan, index) => (
-          <article className="noma-scan-card" key={scan.id}>
-            <M3eShape
-              className="noma-scan-thumb-shape"
-              name={index % 2 === 0 ? "4-sided-cookie" : "4-leaf-clover"}
+        {scans.map((scan, index) => {
+          const isProcessing = scan.status === "processing";
+          const isError = scan.status === "error";
+          return (
+            <article
+              className={`noma-scan-card ${
+                isProcessing ? "noma-scan-card-processing" : ""
+              }`}
+              key={scan.id}
             >
-              <NomaIcon name="photo_camera" />
-            </M3eShape>
-            <div>
-              <strong>
-                {scan.crop} · {scan.finding} ({scan.severity})
-              </strong>
-              <span>
-                {scan.date} · {scan.confidence} confidence · {scan.riskContext}
-              </span>
-              <span>{scan.symptoms}</span>
-              <span>
-                Action: {scan.action} Confirm with an agronomist.
-              </span>
-            </div>
-          </article>
-        ))}
+              {scan.thumbUrl ? (
+                <span
+                  className="noma-scan-thumb-shape noma-scan-thumb-photo"
+                  style={{
+                    backgroundImage: `url(${scan.thumbUrl})`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                  }}
+                />
+              ) : (
+                <M3eShape
+                  className="noma-scan-thumb-shape"
+                  name={index % 2 === 0 ? "4-sided-cookie" : "4-leaf-clover"}
+                >
+                  <NomaIcon
+                    name={isProcessing ? "schedule" : isError ? "error" : "photo_camera"}
+                  />
+                </M3eShape>
+              )}
+              <div>
+                <strong>
+                  {isProcessing
+                    ? `${scan.crop} · Analyzing…`
+                    : `${scan.crop} · ${scan.finding} (${scan.severity})`}
+                </strong>
+                <span>
+                  {isProcessing
+                    ? "Plant Doctor is scoring this frame."
+                    : `${scan.date} · ${scan.confidence} confidence · ${scan.riskContext}`}
+                </span>
+                {isProcessing ? (
+                  <M3eLinearProgressIndicator
+                    aria-label="Processing scan"
+                    className="noma-scan-drawer-progress"
+                    mode="indeterminate"
+                    variant="wavy"
+                  />
+                ) : (
+                  <>
+                    <span>{scan.symptoms}</span>
+                    <span>
+                      Action: {scan.action} Confirm with an agronomist.
+                    </span>
+                  </>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
+    </div>
+  );
+}
+
+function ScanDetailDrawerContent({ scan }: { scan: ScanRecord }) {
+  return (
+    <div className="noma-drawer-content">
+      {scan.thumbUrl ? (
+        <div
+          className="noma-scan-detail-hero"
+          style={{
+            backgroundImage: `url(${scan.thumbUrl})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
+          <span className="noma-scan-thumb-scrim" />
+          <div className="noma-scan-detail-hero-meta">
+            <span>
+              {scan.crop} · {scan.date}
+            </span>
+            <h3>
+              {scan.finding} ({scan.confidence})
+            </h3>
+          </div>
+        </div>
+      ) : (
+        <section className="noma-empty-state">
+          <M3eShape className="noma-empty-shape" name="flower">
+            <NomaIcon name="photo_camera" />
+          </M3eShape>
+          <h3>
+            {scan.crop} · {scan.finding}
+          </h3>
+          <p>{scan.confidence} confidence</p>
+        </section>
+      )}
+
+      <div className="noma-scan-scrim-facts">
+        <div>
+          <span>Severity</span>
+          <strong>{scan.severity}</strong>
+        </div>
+        <div>
+          <span>Greenhouse context</span>
+          <strong>{scan.riskContext}</strong>
+        </div>
+      </div>
+
+      <div className="noma-scan-scrim-block">
+        <span>Observed symptoms</span>
+        <p>{scan.symptoms}</p>
+      </div>
+
+      <div className="noma-scan-scrim-block noma-scan-scrim-action-box">
+        <span>Recommended action</span>
+        <p>{scan.action}</p>
+      </div>
+
+      <p className="noma-drawer-note">Confirm all detections with an agronomist.</p>
     </div>
   );
 }
@@ -540,6 +646,21 @@ export function DrawerRouter({
         title="Scan history"
       >
         <ScanHistoryDrawerContent />
+      </Drawer>
+    );
+  }
+
+  if (state.kind === "scan-detail") {
+    return (
+      <Drawer
+        eyebrow="Plant Doctor"
+        onClose={close}
+        open
+        subtitle="Scan result · confirm findings with an agronomist"
+        title={state.scan.crop}
+        wide
+      >
+        <ScanDetailDrawerContent scan={state.scan} />
       </Drawer>
     );
   }

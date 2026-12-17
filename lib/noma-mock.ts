@@ -1,5 +1,3 @@
-import type { ScanRecord } from "@/types/lab";
-
 export type LogLevel = "critical" | "warning" | "info" | "success";
 
 export type LogEntry = {
@@ -158,52 +156,5 @@ export const riskHeatmap = [
       { bin: 5, count: 1, date: new Date("2026-12-17T15:00:00") },
       { bin: 6, count: 2, date: new Date("2026-12-17T18:00:00") },
     ],
-  },
-];
-
-export const scanHistory: ScanRecord[] = [
-  {
-    id: "s1",
-    crop: "Tomato · bay 3",
-    date: "Today · 7:05am",
-    finding: "Early blight",
-    severity: "Mild",
-    confidence: "84%",
-    symptoms: "Concentric rings on two lower leaves.",
-    action: "Prune lower affected leaves and increase morning airflow.",
-    riskContext: "Fungal risk 31 (Watch)",
-  },
-  {
-    id: "s2",
-    crop: "Tomato · bay 1",
-    date: "Yesterday",
-    finding: "Leaf spot",
-    severity: "Mild",
-    confidence: "71%",
-    symptoms: "Small dark necrotic flecks along leaf margins.",
-    action: "Avoid overhead splash during 4:30pm irrigation.",
-    riskContext: "Fungal risk 28 (Watch)",
-  },
-  {
-    id: "s3",
-    crop: "Pepper · nursery",
-    date: "13 Dec",
-    finding: "Healthy",
-    severity: "None",
-    confidence: "92%",
-    symptoms: "Uniform chlorophyll tone, no lesions detected.",
-    action: "Continue routine monitoring.",
-    riskContext: "Fungal risk 18 (Low)",
-  },
-  {
-    id: "s4",
-    crop: "Tomato · bay 2",
-    date: "12 Dec",
-    finding: "Uncertain",
-    severity: "Low",
-    confidence: "58%",
-    symptoms: "Mild chlorosis; insufficient frame sharpness.",
-    action: "Rescan under daylight and confirm with an agronomist.",
-    riskContext: "Fungal risk 24 (Low)",
   },
 ];
